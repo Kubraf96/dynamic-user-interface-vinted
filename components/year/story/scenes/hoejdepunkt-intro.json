@@ -18,6 +18,10 @@
     ]},
   {"name":"Det var kun begyndelsen...","m":[1,0,0,1,17,272],"size":[324,28],"type":"text","text":"Det var kun begyndelsen...","font":"body","weight":500,"fontSize":18,"color":"#ffffff","lineHeight":28,"align":"left","nowrap":true,
     "tracks": [
-      {"prop":"opacity","op":"multiply","keys":[[0,0,[0,0,0.58,1]],[1.399,1,[0,0,0.58,1]]]}
+      {"prop":"opacity","op":"multiply","keys":[[0.461,0,"linear"],[0.96,1,[0,0,0.58,1]]]}
+    ]},
+  {"name":"Lad os se på dine højdepunkter","m":[1,0,0,1,20,307],"size":[324,28],"type":"text","text":"Lad os se på dine højdepunkter","font":"body","weight":500,"fontSize":18,"color":"#ffffff","lineHeight":28,"align":"left","nowrap":true,
+    "tracks": [
+      {"prop":"opacity","op":"multiply","keys":[[1.753,0,"linear"],[2.252,1,[0,0,0.58,1]]]}
     ]}
 ]}
