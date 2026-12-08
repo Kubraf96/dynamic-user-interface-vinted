@@ -41,7 +41,7 @@
       {"name":"shorts","m":[0.9988,-0.0497,0.0497,0.9988,50.86,259.26],"size":[98.88,93.81],"type":"image","images":[{"src":"/year/2026/shorts.webp"}]},
       {"name":"image 46","m":[1,0,0,1,107,318.5],"size":[105.14,123],"type":"image","images":[{"src":"/year/2026/laederjakke.webp"}]}
     ]},
-  {"name":"året der gik card","m":[1,-0.0043,0.0043,1,33.7,155],"size":[320,600],"radius":20,"type":"box","fill":"#edffe6","clip":true,"shadow":"4px 4px 4px 4px #00000040",
+  {"name":"året der gik card","m":[1,-0.0043,0.0043,1,33.7,155],"size":[320,600],"radius":20,"type":"box","fill":"#edffe6","clip":true,
     "children": [
       {"type":"grid","m":[1,0,0,1,0,0],"size":[320,600]},
       {"name":"Teskt tekst tekst","m":[1,0,0,1,20,64.5],"size":[280,28],"type":"text","text":"Du har liket","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
