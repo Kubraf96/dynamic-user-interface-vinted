@@ -1,4 +1,4 @@
-import { Arimo, Fraunces, Geist, Geist_Mono, Inter } from "next/font/google";
+import { Arimo, Caprasimo, Geist, Geist_Mono, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import PhoneFrame from "@/components/PhoneFrame";
@@ -20,11 +20,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-// Display font for "Året der gik" (uses the WONK/SOFT axes like the Figma design)
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Display font for "Året der gik": a free version of Cooper Black, which needs a paid licence on the web
+const caprasimo = Caprasimo({
+  variable: "--font-cooper",
+  weight: "400",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK"],
 });
 
 const arimo = Arimo({
@@ -39,7 +39,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${fraunces.variable} ${arimo.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${caprasimo.variable} ${arimo.variable}`}>
       <body>
         <PhoneFrame>
           <LoadingScreen />

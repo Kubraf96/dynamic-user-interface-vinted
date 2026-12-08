@@ -3,7 +3,7 @@ import styles from "./Story.module.css";
 const fontFamilies = {
   body: "var(--font-family-primary)",
   display: "var(--font-family-display)",
-  cooper: "var(--font-family-secondary)",
+  cooper: "var(--font-family-display)",
 };
 
 function Picture({ src, crop, fit = "cover" }) {
@@ -67,7 +67,6 @@ export default function Layer({ layer, animated, style, trim, text, onShare, sha
             fontFamily: fontFamilies[layer.font],
             fontSize: layer.fontSize,
             fontWeight: layer.weight,
-            fontVariationSettings: layer.font === "body" ? undefined : '"SOFT" 0, "WONK" 1',
             letterSpacing: layer.letterSpacing,
             lineHeight: `${layer.lineHeight}px`,
             textShadow: layer.textShadow,

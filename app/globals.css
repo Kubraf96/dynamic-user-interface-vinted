@@ -33,9 +33,7 @@
   --font-weight-bold: 700;
 
   --font-family-primary: var(--font-inter), "Inter", sans-serif;
-  /* Cooper Black is not on Google Fonts: falls back to Fraunces Black until a licensed font file is added */
-  --font-family-secondary: "Cooper Black", var(--font-fraunces), serif;
-  --font-family-display: var(--font-fraunces), serif;
+  --font-family-display: "Cooper Black", var(--font-cooper), serif;
   --font-family-arimo: var(--font-arimo), Arial, sans-serif;
   --section-divider: #ecf1f1;
   --message-divider: #e8ebeb;
@@ -71,6 +69,8 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* Cooper Black is already bold, so the browser must not make it bolder */
+  font-synthesis-weight: none;
 }
 
 main {

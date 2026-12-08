@@ -7,7 +7,7 @@
       {"prop":"rotate","op":"set","keys":[[0,0.37,[0.5,0,0.5,1]],[0.748,-1.6,[0.42,0,0.58,1]],[2.048,1.6,[0.42,0,0.58,1]],[2.6,0.37,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 51","m":[0.9893,-0.1461,0.1461,0.9893,0,22.69],"size":[155.27,136.72],"type":"image","images":[{"src":"/year/2026/blaa-tshirt.webp"}]}
+      {"name":"image 51","m":[0.9893,-0.1461,0.1461,0.9893,0,22.69],"size":[155.27,136.72],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/blaa-tshirt.webp"}]}
     ]},
   {"name":"Sticker – Rød hættetrøje","m":[1,0,0,1,-35.43,147.05],"size":[169.91,169.38],"type":"box",
     "tracks": [
@@ -15,7 +15,7 @@
       {"prop":"rotate","op":"set","keys":[[0,-0.89,[0.5,0,0.5,1]],[0.195,-1,[0.42,0,0.58,1]],[1.495,1,[0.42,0,0.58,1]],[2.6,-0.89,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 49","m":[0.9909,0.1349,-0.1349,0.9909,20.29,0],"size":[151,150.39],"type":"image","images":[{"src":"/year/2026/roed-hoodie.webp"}]}
+      {"name":"image 49","m":[0.9909,0.1349,-0.1349,0.9909,20.29,0],"size":[151,150.39],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/roed-hoodie.webp"}]}
     ]},
   {"name":"året der gik card","m":[0.9994,-0.0349,0.0349,0.9994,29.98,263],"size":[320,400],"radius":20,"type":"box","fill":"#eaf4f5","clip":true,
     "children": [
@@ -30,7 +30,7 @@
       {"prop":"rotate","op":"set","keys":[[0,-1.04,[0.5,0,0.5,1]],[0.943,1.6,[0.42,0,0.58,1]],[2.243,-1.6,[0.42,0,0.58,1]],[2.6,-1.04,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 54","m":[1,0,0,1,0,0],"size":[124.38,106.43],"type":"image","images":[{"src":"/year/2026/skaal.webp"}]}
+      {"name":"image 54","m":[1,0,0,1,0,0],"size":[124.38,106.43],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/skaal.webp"}]}
     ]},
   {"name":"Sticker – Hvid T-shirt","m":[1,0,0,1,-97.09,459.54],"size":[160.38,146.3],"type":"box",
     "tracks": [
@@ -38,7 +38,7 @@
       {"prop":"rotate","op":"set","keys":[[0,0.59,[0.5,0,0.5,1]],[0.39,1,[0.42,0,0.58,1]],[1.69,-1,[0.42,0,0.58,1]],[2.6,0.59,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 50","m":[1,0,0,1,0,0],"size":[160.38,146.3],"type":"image","images":[{"src":"/year/2026/hvid-tshirt.webp"}]}
+      {"name":"image 50","m":[1,0,0,1,0,0],"size":[160.38,146.3],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/hvid-tshirt.webp"}]}
     ]},
   {"name":"Sticker – Denimjakke","m":[1,0,0,1,16.39,677.45],"size":[151.54,127.74],"type":"box",
     "tracks": [
@@ -46,7 +46,7 @@
       {"prop":"rotate","op":"set","keys":[[0,1.48,[0.5,0,0.5,1]],[1.137,-1.6,[0.42,0,0.58,1]],[2.438,1.6,[0.42,0,0.58,1]],[2.6,1.48,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 47","m":[1,0,0,1,0,0],"size":[151.54,127.74],"type":"image","images":[{"src":"/year/2026/denimjakke.webp"}]}
+      {"name":"image 47","m":[1,0,0,1,0,0],"size":[151.54,127.74],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/denimjakke.webp"}]}
     ]},
   {"name":"Sticker – Støvle","m":[1,0,0,1,289.98,281.4],"size":[154.69,125.23],"type":"box",
     "tracks": [
@@ -54,7 +54,7 @@
       {"prop":"rotate","op":"set","keys":[[0,-0.16,[0.5,0,0.5,1]],[0.585,-1,[0.42,0,0.58,1]],[1.885,1,[0.42,0,0.58,1]],[2.6,-0.16,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 52","m":[1,0,0,1,0,0],"size":[154.69,125.23],"type":"image","images":[{"src":"/year/2026/stoevle.webp"}]}
+      {"name":"image 52","m":[1,0,0,1,0,0],"size":[154.69,125.23],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/stoevle.webp"}]}
     ]},
   {"name":"Sticker – Hovedtelefoner","m":[0.9718,-0.2356,0.2356,0.9718,217.73,738.53],"size":[117.65,118.2],"type":"box",
     "tracks": [
@@ -62,6 +62,6 @@
       {"prop":"rotate","op":"set","keys":[[0,-1.6,[0.5,0,0.5,1]],[0.033,-1.6,[0.42,0,0.58,1]],[1.333,1.6,[0.42,0,0.58,1]],[2.6,-1.6,[0.42,0,0.58,1]]]}
     ],
     "children": [
-      {"name":"image 59","m":[1,0,0,1,0,0],"size":[117.65,118.2],"type":"image","images":[{"src":"/year/2026/hoeretelefoner.webp"}]}
+      {"name":"image 59","m":[1,0,0,1,0,0],"size":[117.65,118.2],"type":"image","tracks":[{"prop":"opacity","op":"set","keys":[[0,0,"linear"],[0.5,1,[0,0,0.58,1]]]}],"images":[{"src":"/year/2026/hoeretelefoner.webp"}]}
     ]}
 ]}
