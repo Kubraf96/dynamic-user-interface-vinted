@@ -8,9 +8,8 @@ export const yearContent = {
   fastestSale: { item: "Blå jeans", time: "3 min." },
   hit: { likes: 219 },
   personality: { name: "Vindueshopperen", lines: ["Du elsker at kigge.", "Købet kan vente."] },
-  favorites: { total: 83, bought: 2, topCount: 17, topItem: "denimjakker" },
-  liked: { item: "sort læderjakke", others: 219 },
-  almostBought: "JBL høretelefoner",
+  favorites: { total: 214, topCount: 18, topItem: "tasker" },
+  viewed: { count: 23, item: "skåle" },
   firstListing: { item: "Stribet striktrøje", year: 2023 },
 };
 

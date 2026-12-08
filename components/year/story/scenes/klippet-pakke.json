@@ -10,5 +10,5 @@
       {"name":"Klistermærkekant","m":[1,0,0,1,6,12],"size":[268.24,271.69],"type":"path","d":"M 0.3 145.9 L 34.3 81.9 L 62.3 32.9 L 76.3 2.9 C 77.6 0.2 79.3 -0.6 81.3 0.4 L 147.3 33.4 L 241.3 78.4 L 267.3 91.2 C 268.3 91.7 268.5 92.6 267.9 93.9 L 246.3 145.9 L 227.3 185.9 L 203.3 240.4 C 196.6 253.7 192 262.9 189.3 267.9 C 188 271.6 185.8 272.6 182.8 270.9 L 123.3 242.9 L 64.3 213.4 L 16.3 188.4 C 6.3 182.9 3.8 173.9 2.3 161.9 L 0.3 148.9 C -0.1 147.6 -0.1 146.6 0.3 145.9 Z","fill":"#fefefe","stroke":"#fefefe","strokeWidth":13,"filter":"drop-shadow(0px 4px 5.5px #0000003d)"},
       {"name":"Pakke – længere snit","m":[1,0,0,1,0,0],"size":[291,288],"type":"image","images":[{"src":"/year/2026/pakke-lukket.webp","crop":[0.485,0.7217,0.2731,0.1399]},{"src":"/year/2026/pakke-klippet.webp"}]}
     ]},
-  {"name":"For dine Vinted-vaner afslører lidt om dig","m":[1,0,0,1,42,194],"size":[288,80],"type":"text","text":"For dine Vinted-vaner afslører lidt om dig","font":"body","weight":600,"fontSize":24,"color":"#fefefe","lineHeight":40,"align":"center"}
+  {"name":"For dine Vinted-vaner afslører lidt om dig","m":[1,0,0,1,52.5,194],"size":[288,80],"type":"text","text":"For dine Vinted-vaner afslører lidt om dig","font":"body","weight":600,"fontSize":24,"color":"#fefefe","lineHeight":40,"align":"center"}
 ]}
