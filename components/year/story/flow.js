@@ -34,6 +34,7 @@ const dissolve = (seconds) => ({ dissolve: seconds });
 
 // The prototype connections from Figma:
 //   after   – seconds until the next scene starts by itself (otherwise the viewer taps)
+//   skippable – the viewer can also tap to the next scene before `after` has passed
 //   next    – how the next scene is brought in (default: instantly)
 //   exit    – tracks that fly the scene's card out before the next scene starts
 //   overlay – a scene that dissolves in on top
@@ -60,7 +61,7 @@ export const flow = [
   { id: "foerste-koeb", scene: foersteKoeb },
   { id: "hoejdepunkt-intro", scene: hoejdepunktIntro },
   { id: "hurtigste-salg-intro", scene: hurtigsteSalgIntro },
-  { id: "hurtigste-salg-spinner", scene: hurtigsteSalgSpinner, after: 6.1 },
+  { id: "hurtigste-salg-spinner", scene: hurtigsteSalgSpinner, after: 6.1, skippable: true },
   { id: "hurtigste-salg", scene: hurtigsteSalg, overlay: hurtigsteSalgOverlay },
   { id: "on-fire-intro", scene: onFireIntro },
   { id: "on-fire", scene: onFire },
@@ -76,7 +77,7 @@ export const flow = [
   { id: "card-stacking-4", scene: cardStacking4 },
   { id: "card-stacking-ud", scene: cardStackingUd, after: 1 },
   { id: "tidsmaskine", scene: tidsmaskine },
-  { id: "gennem-tid-og-rum", scene: gennemTidOgRum, after: 4, next: dissolve(0.2) },
+  { id: "gennem-tid-og-rum", scene: gennemTidOgRum, after: 4, skippable: true, next: dissolve(0.2) },
   { id: "tidsmaskine-2023", scene: tidsmaskine2023 },
   { id: "sikke-et-aar", scene: sikkeEtAar },
   { id: "vi-ses-intro", scene: viSesIntro, after: 3.5 },

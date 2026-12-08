@@ -44,7 +44,7 @@ export default function Story() {
   }, []);
 
   function advance() {
-    if (step.after || step.last || exiting) return;
+    if ((step.after && !step.skippable) || step.last || exiting) return;
     if (step.exit) setState((state) => ({ ...state, exiting: true }));
     else goTo(index, index + 1);
   }
