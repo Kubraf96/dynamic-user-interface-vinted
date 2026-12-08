@@ -8,25 +8,38 @@ export const metadata = {
 const milestones = [
   {
     year: 2026,
-    cta: "Se allerede nu",
+    title: "Se allerede nu",
+    cta: "Start nu",
     href: "/profile/year/2026",
-    image: "/year/milestone-2026.jpg",
-    check: "/year/check-light.svg",
     theme: styles.dark,
+    image: (
+      <div className={styles.jeans}>
+        <img src="/year/start/jeans-outline.svg" alt="" />
+        <img src="/year/start/jeans.png" alt="" width="48.687" height="112.844" />
+      </div>
+    ),
   },
   {
     year: 2025,
-    cta: "Se sidste år",
-    image: "/year/milestone-2025.png",
-    check: "/year/check-dark.svg",
-    theme: styles.orange,
+    title: "Sammenlign med sidste år",
+    cta: "Se igen",
+    theme: styles.mint,
+    image: (
+      <div className={styles.boots}>
+        <div>
+          <img src="/year/start/boots.png" alt="" />
+        </div>
+      </div>
+    ),
   },
   {
     year: 2024,
-    cta: "Se forrige år",
-    image: "/year/milestone-2024.jpg",
-    check: "/year/check-light.svg",
+    title: "Havde du glemt 2024?",
+    cta: "Kig tilbage på",
     theme: styles.lavender,
+    image: (
+      <img className={styles.cardigan} src="/year/start/cardigan.png" alt="" width="153" height="98" />
+    ),
   },
 ];
 
@@ -36,42 +49,28 @@ export default function YearOverviewPage() {
       <div className={styles.content}>
         <p className={styles.intro}>Et tilbageblik på din rejse på Vinted</p>
 
-        <section className={styles.section}>
-          <h2>Opnåede indtil videre</h2>
-
-          <ul className={styles.milestones}>
-            {milestones.map((milestone) => (
-              <li key={milestone.year} className={`${styles.milestone} ${milestone.theme}`}>
-                <div className={styles.text}>
-                  <div className={styles.titles}>
-                    <strong>{milestone.year}</strong>
-                    <span>Året der gik</span>
-                  </div>
-                  {milestone.href ? (
-                    <Link href={milestone.href} className={styles.cta}>
-                      {milestone.cta}
-                    </Link>
-                  ) : (
-                    <span className={styles.cta} aria-disabled="true" title="Kommer snart">
-                      {milestone.cta}
-                    </span>
-                  )}
+        <ul className={styles.milestones}>
+          {milestones.map((milestone) => (
+            <li key={milestone.year} className={`${styles.milestone} ${milestone.theme}`}>
+              <div className={styles.text}>
+                <div className={styles.titles}>
+                  <h2>{milestone.title}</h2>
+                  <p>Året der gik {milestone.year}</p>
                 </div>
-
-                <div className={styles.media}>
-                  <img className={styles.photo} src={milestone.image} alt="" width="85" height="109" />
-                  <img
-                    className={styles.check}
-                    src={milestone.check}
-                    alt="Opnået"
-                    width="18.9"
-                    height="18.9"
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+                {milestone.href ? (
+                  <Link href={milestone.href} className={styles.cta}>
+                    {milestone.cta}
+                  </Link>
+                ) : (
+                  <span className={styles.cta} aria-disabled="true" title="Kommer snart">
+                    {milestone.cta}
+                  </span>
+                )}
+              </div>
+              {milestone.image}
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   );

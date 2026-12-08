@@ -24,20 +24,6 @@
   line-height: 24px;
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-md);
-}
-
-.section h2 {
-  margin: 0;
-  color: var(--black);
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-medium);
-  line-height: normal;
-}
-
 .milestones {
   display: flex;
   flex-direction: column;
@@ -58,26 +44,30 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 26px;
-  width: 192px;
+  flex: none;
+  width: 168px;
 }
 
 .titles {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.titles h2 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
   line-height: normal;
 }
 
-.titles strong {
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-md);
-  font-weight: 900;
-  font-variation-settings: "SOFT" 0, "WONK" 1;
-}
-
-.titles span {
-  font-family: var(--font-family-arimo);
+.titles p {
+  margin: 0;
+  color: inherit;
   font-size: var(--font-size-sm);
+  line-height: 24px;
 }
 
 .cta {
@@ -97,41 +87,72 @@
   cursor: default;
 }
 
-.media {
+.jeans {
   display: grid;
+  place-items: center;
+  flex: none;
+  width: 112.6px;
+  height: 116.7px;
 }
 
-.photo {
+.jeans img {
   grid-area: 1 / 1;
-  width: 85px;
-  height: 109px;
-  margin-top: 8px;
-  border-radius: var(--border-radius-md);
+}
+
+.boots {
+  flex: none;
+  width: 139.3px;
+  height: 144.4px;
+  padding: 2.55px 0 0 7.64px;
+  /* Pulls the boots in over the text column's empty edge, as in the design. */
+  margin-left: -18px;
+  /* White sticker outline that follows the cut-out. */
+  filter: drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff)
+    drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff);
+}
+
+.boots div {
+  position: relative;
+  width: 123.6px;
+  height: 138.9px;
+  overflow: hidden;
+}
+
+.boots img {
+  position: absolute;
+  top: -2.67%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 109%;
+}
+
+.cardigan {
+  flex: none;
+  width: 153px;
+  height: 98.2px;
+  margin-left: -8px;
   object-fit: cover;
-}
-
-.check {
-  grid-area: 1 / 1;
-  margin-left: 70px;
+  transform: scaleX(-1);
 }
 
 .dark {
   background: var(--accent-2);
-  color: var(--secondary);
+  color: var(--white);
 }
 
 .dark .cta {
+  background: var(--accent-3);
+  color: var(--black);
+}
+
+.mint {
   background: var(--secondary);
   color: var(--accent-2);
 }
 
-.orange {
-  background: var(--accent-1);
-  color: var(--accent-2);
-}
-
-.orange .cta {
-  background: var(--accent-2);
+.mint .cta {
+  background: var(--accent-4);
   color: var(--white);
 }
 
@@ -141,6 +162,6 @@
 }
 
 .lavender .cta {
-  background: var(--secondary);
+  background: #fcfcff;
   color: var(--accent-2);
 }
