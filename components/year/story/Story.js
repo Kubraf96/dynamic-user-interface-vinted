@@ -49,6 +49,13 @@ export default function Story() {
     else goTo(index, index + 1);
   }
 
+  // Back to the previous scene the viewer tapped through
+  const goBack = useCallback(() => {
+    let target = index - 1;
+    while (target > 0 && flow[target].after) target -= 1;
+    if (target >= 0) goTo(index, target);
+  }, [index, goTo]);
+
   // Scenes that continue by themselves
   useEffect(() => {
     const seconds = exiting ? step.exit.duration : step.after;
@@ -61,17 +68,12 @@ export default function Story() {
     function onKeyDown(event) {
       if (event.key === "Escape") router.push("/profile/year");
       if (event.key === "ArrowRight") rootRef.current.querySelector("[data-tap]").click();
-      if (event.key === "ArrowLeft") {
-        // Back to the previous scene the viewer tapped through
-        let target = index - 1;
-        while (target > 0 && flow[target].after) target -= 1;
-        if (target >= 0) goTo(index, target);
-      }
+      if (event.key === "ArrowLeft") goBack();
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [router, index, goTo]);
+  }, [router, goBack]);
 
   // The outgoing scene is only needed while the next one dissolves in
   useEffect(() => {
@@ -122,6 +124,7 @@ export default function Story() {
     <main ref={rootRef} className={styles.story} style={{ "--background": step.scene.background }}>
       <div className={styles.stage}>
         <button type="button" data-tap className={styles.tap} onClick={advance} aria-label="Næste" />
+        <button type="button" data-back className={`${styles.tap} ${styles.back}`} onClick={goBack} aria-label="Forrige" />
         <div className={styles.scenes} aria-live="polite">
           {visible.map((i) => (
             <div
