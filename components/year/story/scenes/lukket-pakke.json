@@ -1,6 +1,6 @@
 {"height":852,"background":"#014655","progress":{"chapter":5,"step":2,"steps":5},"duration":7.993,
 "layers": [
-  {"name":"Vector 13","m":[1,0,0,1,-26,130],"size":[443.13,628.91],"type":"path","d":"M 2.9 9.1 C 2.9 9.1 246.9 -29.7 333.9 52.8 C 451.2 164 461.4 314.8 402.4 364.8 C 359.9 400.8 344.9 414.9 206.4 426.8 C 83.9 437.3 9.8 457.7 2.9 502.8 C -6.6 564.8 2.4 605.7 106.9 626.8 C 184.4 642.5 490.4 563.3 436.9 626.8","stroke":"#0000001a","strokeWidth":50},
+  {"name":"Vector 13","m":[1,0,0,1,-26,130],"size":[443.13,628.91],"type":"path","d":"M -64.3 19.8 L 2.9 9.1 C 2.9 9.1 246.9 -29.7 333.9 52.8 C 451.2 164 461.4 314.8 402.4 364.8 C 359.9 400.8 344.9 414.9 206.4 426.8 C 83.9 437.3 9.8 457.7 2.9 502.8 C -6.6 564.8 2.4 605.7 106.9 626.8 C 184.4 642.5 382.9 599.8 502.9 577.8","stroke":"#0000001a","strokeWidth":50},
   {"name":"Vi har en lille overraskelse til dig","m":[1,0,0,1,53,200],"size":[288,58],"type":"text","text":"Vi har en lille overraskelse til dig","font":"body","weight":500,"fontSize":24,"color":"#fefefe","lineHeight":29,"align":"center"},
   {"name":"Group 5","m":[1,0,0,1,57,336],"size":[291,288],"type":"box",
     "tracks": [

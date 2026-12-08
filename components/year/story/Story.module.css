@@ -9,6 +9,19 @@
   background: var(--background);
 }
 
+/* On phones the drawings may continue behind the status bar and the browser's address bar. Safari covers those areas
+   with a plain colour next to fixed elements, so here the story is not fixed (Story.js keeps the page from scrolling) */
+@media (max-width: 599px) {
+  .story {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100dvh;
+    /* Cuts off the sides only */
+    overflow: clip visible;
+    will-change: transform;
+  }
+}
+
 /* The Figma frame (393 × 855), scaled to the screen by Story.js */
 .stage {
   position: absolute;

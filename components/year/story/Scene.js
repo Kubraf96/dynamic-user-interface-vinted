@@ -20,6 +20,29 @@ function paint(element, layer, time, exit, exitTime) {
   }
 }
 
+/** Hides the white sticker edges until the pictures on top of them can be shown, so the two appear together. */
+function syncStickers(root) {
+  const cleanups = [...root.querySelectorAll("img")].map((image) => {
+    const edge = image.closest(`.${styles.layer}`).previousElementSibling;
+    const path = edge?.tagName === "svg" && edge.firstElementChild;
+    const isEdge = path && [path.getAttribute("fill"), path.getAttribute("stroke")].includes("#fefefe");
+    if (image.complete || !isEdge) return undefined;
+
+    const show = () => {
+      edge.style.visibility = "";
+    };
+    edge.style.visibility = "hidden";
+    image.addEventListener("load", show);
+    image.addEventListener("error", show);
+    return () => {
+      show();
+      image.removeEventListener("load", show);
+      image.removeEventListener("error", show);
+    };
+  });
+  return () => cleanups.forEach((cleanup) => cleanup?.());
+}
+
 /** Plays one scene from the Figma data. `exit` makes the scene's card fly out on top of the running timeline. */
 export default function Scene({ scene, content, exit, onShare, shareLabel }) {
   const rootRef = useRef(null);
@@ -45,6 +68,8 @@ export default function Scene({ scene, content, exit, onShare, shareLabel }) {
     tick(performance.now());
     return () => cancelAnimationFrame(frame);
   }, [scene, exit]);
+
+  useIsomorphicLayoutEffect(() => syncStickers(rootRef.current), [scene]);
 
   return (
     <div ref={rootRef} className={styles.scene} style={{ height: scene.height, background: scene.background }}>

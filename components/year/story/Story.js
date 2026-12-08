@@ -8,6 +8,9 @@ import Scene from "./Scene";
 import StoryTop from "./StoryTop";
 import styles from "./Story.module.css";
 
+// Held on to, so the browser keeps the pictures ready to be shown
+let preloaded = [];
+
 const STAGE_WIDTH = 393;
 const STAGE_HEIGHT = 855;
 // The top of the Figma frames only holds the phone's status bar, so that part may be cut off on short screens
@@ -91,6 +94,15 @@ export default function Story() {
     return () => window.clearTimeout(timeout);
   }, [previous]);
 
+  // The story fills the screen, so the page behind it must not scroll
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
+
   // Keep the browser chrome colour in sync with the scene
   useEffect(() => {
     document.body.style.background = step.scene.background;
@@ -100,8 +112,11 @@ export default function Story() {
   }, [step]);
 
   useEffect(() => {
-    flowImages.forEach((src) => {
-      new Image().src = src;
+    preloaded = flowImages.map((src) => {
+      const image = new Image();
+      image.src = src;
+      image.decode().catch(() => {});
+      return image;
     });
   }, []);
 

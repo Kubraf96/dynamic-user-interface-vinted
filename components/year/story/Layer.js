@@ -7,7 +7,7 @@ const fontFamilies = {
 };
 
 function Picture({ src, crop, fit = "cover" }) {
-  if (!crop) return <img className={styles.picture} src={src} alt="" style={{ objectFit: fit }} />;
+  if (!crop) return <img className={styles.picture} src={src} alt="" decoding="sync" style={{ objectFit: fit }} />;
 
   // Figma crop: the visible part of the picture as [width, height, left, top] fractions
   const [width, height, left, top] = crop;
@@ -16,6 +16,7 @@ function Picture({ src, crop, fit = "cover" }) {
       className={styles.picture}
       src={src}
       alt=""
+      decoding="sync"
       style={{ width: `${100 / width}%`, height: `${100 / height}%`, left: `${(-left / width) * 100}%`, top: `${(-top / height) * 100}%` }}
     />
   );
