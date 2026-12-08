@@ -44,8 +44,9 @@ export default function Story() {
   }, []);
 
   function advance() {
-    if ((step.after && !step.skippable) || step.last || exiting) return;
-    if (step.exit) setState((state) => ({ ...state, exiting: true }));
+    if ((step.after && !step.skippable) || exiting) return;
+    if (step.last) router.push("/profile/year");
+    else if (step.exit) setState((state) => ({ ...state, exiting: true }));
     else goTo(index, index + 1);
   }
 
