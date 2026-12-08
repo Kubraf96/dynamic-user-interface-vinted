@@ -4,10 +4,10 @@
     width: var(--screen-width);
     height: var(--screen-height);
     overflow: hidden;
-    border-radius: 32px;
+    border-radius: 42px;
     background: var(--white);
     /* Keeps position: fixed elements (navbar, dialogs, story) inside the frame */
-    transform: translateZ(0);
+    transform: scale(var(--screen-scale));
   }
 
   .screen {

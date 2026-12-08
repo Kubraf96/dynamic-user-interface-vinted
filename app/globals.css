@@ -132,13 +132,18 @@ a {
 /* On larger screens the whole app is shown in a phone-sized frame */
 @media (min-width: 600px) {
   :root {
+    /* iPhone 16 */
     --screen-width: 393px;
-    --screen-height: min(100dvh, 852px);
+    --screen-height: 852px;
+    /* Shown at 90%, or smaller if the window is too low. tan(atan2()) divides two lengths into a plain number */
+    --screen-scale: min(0.9, tan(atan2(100dvh - 48px, 852px)));
   }
 
   body {
     display: grid;
+    grid-template-rows: 100dvh;
     height: 100dvh;
+    min-height: 0;
     padding: 0;
     overflow: hidden;
     /* The year story colours the body inline, which is meant for phones only */

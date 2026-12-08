@@ -33,12 +33,13 @@ export default function Scene({ scene, content, exit, onShare, shareLabel }) {
     const startedAt = clockRef.current;
     const exitTime = (performance.now() - startedAt) / 1000;
     const end = Math.max(lastKeyTime(scene.layers), exit ? exitTime + exit.duration : 0);
+    const loops = !reduceMotion && layers.some(({ loop }) => loop);
     let frame;
 
     function tick(now) {
       const time = reduceMotion ? end : Math.max(0, (now - startedAt) / 1000);
       elements.forEach((element, i) => paint(element, layers[i], time, exit, exitTime));
-      if (time < end) frame = requestAnimationFrame(tick);
+      if (loops || time < end) frame = requestAnimationFrame(tick);
     }
 
     tick(performance.now());
