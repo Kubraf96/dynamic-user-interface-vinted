@@ -14,7 +14,7 @@
     "children": [
       {"name":"Glow","m":[1,0,0,1,82.5,272],"size":[155,195],"type":"box","round":true,"fill":"#fefefebf","filter":"blur(150px)"},
       {"type":"grid","m":[1,0,0,1,0,-100],"size":[320,600]},
-      {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,141.5],"size":[280,117],"type":"text","text":"Vi har holdt lidt øje med din aktivitet 👀","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":39,"align":"center"}
+      {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,160],"size":[280,80],"type":"text","text":"Vi har holdt lidt øje med din aktivitet 👀","font":"body","weight":600,"fontSize":24,"color":"#000000","lineHeight":40,"align":"center"}
     ]},
   {"name":"Løkke 3","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 16 635 C 16 672 102 688 192 724 C 282 760 428 769.5 428 769.5 L 483.9 772.8","stroke":"#cecffd","strokeWidth":20,"cap":"round","tracks":[{"prop":"trimEnd","op":"set","keys":[[1.25,0,"linear"],[1.96,1,[0.25,0.25,0.35,1]]]}]},
   {"name":"Løkke foran","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M -90 715.3 L -32 702 C 78 677 140 692 257 694 C 345 695.5 380 680 380 645","stroke":"#cecffd","strokeWidth":20,"cap":"round","tracks":[{"prop":"trimEnd","op":"set","keys":[[-0.202,0,"linear"],[0.682,1,[0.5,0,0.75,0.75]]]}]}
