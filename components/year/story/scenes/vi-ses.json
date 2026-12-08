@@ -1,4 +1,4 @@
-{"height":852,"background":"#1c4654","progress":{"chapter":9,"step":1,"steps":1},"duration":10.014,
+{"height":852,"background":"#014655","progress":{"chapter":9,"step":1,"steps":1},"duration":10.014,
 "layers": [
   {"name":"Løkke 4","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 24 423.5 C 24 456.5 138 477.5 216 486.5 C 320 498.5 487 465.5 487 465.5","stroke":"#0000001a","strokeWidth":30,"tracks":[{"prop":"trimEnd","op":"set","keys":[[1.731,0,"linear"],[3.356,1,[0.25,0.25,0.35,1]]]}]},
   {"name":"Løkke bag","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 374 443 C 374 401.5 280 382.5 197 382.5 C 106 382.5 24 389.5 24 423.5","stroke":"#0000001a","strokeWidth":30,"tracks":[{"prop":"trimEnd","op":"set","keys":[[1,0,"linear"],[1.731,1,"linear"]]}]},
