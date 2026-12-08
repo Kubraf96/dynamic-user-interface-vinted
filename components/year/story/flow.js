@@ -27,7 +27,6 @@ import tidsmaskine2023 from "./scenes/tidsmaskine-2023.json";
 import urTilbage from "./scenes/ur-tilbage.json";
 import velkommen from "./scenes/velkommen.json";
 import viSes from "./scenes/vi-ses.json";
-import viSesIntro from "./scenes/vi-ses-intro.json";
 
 const flyOutEase = [0.55, -0.25, 0.75, 0.45];
 const dissolve = (seconds) => ({ dissolve: seconds });
@@ -80,7 +79,6 @@ export const flow = [
   { id: "gennem-tid-og-rum", scene: gennemTidOgRum, after: 4, skippable: true, next: dissolve(0.2) },
   { id: "tidsmaskine-2023", scene: tidsmaskine2023 },
   { id: "sikke-et-aar", scene: sikkeEtAar },
-  { id: "vi-ses-intro", scene: viSesIntro, after: 3.5 },
   { id: "vi-ses", scene: viSes, last: true },
 ];
 

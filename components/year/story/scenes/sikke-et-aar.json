@@ -21,8 +21,8 @@
     "children": [
       {"name":"Glow","m":[1,0,0,1,82.5,272],"size":[155,195],"type":"box","round":true,"fill":"#fefefebf","filter":"blur(150px)"},
       {"type":"grid","m":[1,0,0,1,0,-100],"size":[320,600]},
-      {"name":"Teskt tekst tekst","m":[1,0,0,1,20,147],"size":[280,28],"type":"text","text":"Sikke et år!","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
-      {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,175],"size":[280,78],"type":"text","text":"Du gjorde det godt🔥","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":39,"align":"center"}
+      {"name":"Teskt tekst tekst","m":[1,0,0,1,20,166],"size":[280,28],"type":"text","text":"Det må vi altså give dig.","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,194],"size":[280,40],"type":"text","text":"Du gjorde det godt 🔥","font":"body","weight":600,"fontSize":24,"color":"#000000","lineHeight":40,"align":"center","nowrap":true}
     ]},
   {"name":"Sticker – Skål","m":[1,0,0,1,293.97,571.57],"size":[124.38,106.43],"type":"box",
     "tracks": [
