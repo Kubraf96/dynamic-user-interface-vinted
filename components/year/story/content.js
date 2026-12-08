@@ -7,7 +7,7 @@ export const yearContent = {
   firstPurchase: { item: "Denimjakke", date: `12. januar ${year}`, comment: "I var meant to be 😍" },
   fastestSale: { item: "Blå jeans", time: "3 min." },
   hit: { likes: 219 },
-  personality: { name: "Vindueshopperen", lines: ["Du elsker at kigge.", "Købet kan vente."] },
+  personality: { name: "Vinduesshopperen", lines: ["Du elsker at kigge.", "Købet kan vente."] },
   favorites: { total: 214, topCount: 18, topItem: "tasker" },
   viewed: { count: 23, item: "skåle" },
   firstListing: { item: "Stribet striktrøje", year: 2023 },

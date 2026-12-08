@@ -26,9 +26,9 @@
     ],
     "children": [
       {"name":"Du er...","m":[1,0,0,1,0,0],"size":[286,29],"type":"text","text":"Du er...","font":"body","weight":500,"fontSize":24,"color":"#fefefe","lineHeight":29,"align":"center","nowrap":true},
-      {"name":"Vindueshopperen","m":[1,0,0,1,-12,37],"size":[310,39],"type":"text","text":"{personality.name}","font":"display","weight":900,"fontSize":32,"color":"#fefefe","lineHeight":39,"align":"center","nowrap":true}
+      {"name":"Vinduesshopperen","m":[1,0,0,1,-12,37],"size":[310,39],"type":"text","text":"{personality.name}","font":"display","weight":900,"fontSize":32,"color":"#fefefe","lineHeight":39,"align":"center","nowrap":true}
     ]},
-  {"name":"Frame 185","m":[1,0,0,1,53,635],"size":[306,56],"type":"box",
+  {"name":"Frame 185","m":[1,0,0,1,44,635],"size":[306,56],"type":"box",
     "tracks": [
       {"prop":"opacity","op":"multiply","keys":[[1.437,0,[0,0,0.58,1]],[1.998,1,[0,0,0.58,1]]]}
     ],
