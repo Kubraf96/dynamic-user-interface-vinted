@@ -4,7 +4,7 @@
     "tracks": [
       {"prop":"trimEnd","op":"set","keys":[[0,0,[0,0,0.58,1]],[4.026,1,[0,0,0.58,1]]]}
     ]},
-  {"name":"Løkke bag","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 380 645 C 380 603 296 583 204 583 C 103 583 16 597 16 635","stroke":"#cecffd","strokeWidth":20,"cap":"round","tracks":[{"prop":"trimEnd","op":"set","keys":[[0.682,0,"linear"],[1.25,1,"linear"]]}]},
+  {"name":"Løkke bag","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 380 646 L 380 645 C 380 603 296 583 204 583 C 103 583 16 597 16 635","stroke":"#cecffd","strokeWidth":20,"tracks":[{"prop":"trimEnd","op":"set","keys":[[0.682,0,"linear"],[1.25,1,"linear"]]}]},
   {"name":"året der gik card","m":[0.9995,-0.0319,0.0319,0.9995,25.5,349.26],"size":[320,400],"radius":20,"type":"box","fill":"#edffe6","clip":true,"shadow":"0px 4px 4px 4px #00000040","id":"card",
     "tracks": [
       {"prop":"x","op":"set","keys":[[0,460,[0.16,1,0.3,1]],[0.6,-14,[0.4,0,0.2,1]],[0.85,0,"linear"],[2.4,0,"linear"]]},
@@ -16,6 +16,6 @@
       {"type":"grid","m":[1,0,0,1,0,-100],"size":[320,600]},
       {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,160],"size":[280,80],"type":"text","text":"Vi har holdt lidt øje med din aktivitet 👀","font":"body","weight":600,"fontSize":24,"color":"#000000","lineHeight":40,"align":"center"}
     ]},
-  {"name":"Løkke 3","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 16 635 C 16 672 102 688 192 724 C 282 760 428 769.5 428 769.5 L 483.9 772.8","stroke":"#cecffd","strokeWidth":20,"cap":"round","tracks":[{"prop":"trimEnd","op":"set","keys":[[1.25,0,"linear"],[1.96,1,[0.25,0.25,0.35,1]]]}]},
-  {"name":"Løkke foran","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M -90 715.3 L -32 702 C 78 677 140 692 257 694 C 345 695.5 380 680 380 645","stroke":"#cecffd","strokeWidth":20,"cap":"round","tracks":[{"prop":"trimEnd","op":"set","keys":[[-0.202,0,"linear"],[0.682,1,[0.5,0,0.75,0.75]]]}]}
+  {"name":"Løkke 3","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M 16 634 L 16 635 C 16 672 102 688 192 724 C 282 760 428 769.5 428 769.5 L 483.9 772.8","stroke":"#cecffd","strokeWidth":20,"tracks":[{"prop":"trimEnd","op":"set","keys":[[1.25,0,"linear"],[1.96,1,[0.25,0.25,0.35,1]]]}]},
+  {"name":"Løkke foran","m":[1,0,0,1,0,0],"size":[393,855],"type":"path","d":"M -90 715.3 L -32 702 C 78 677 140 692 257 694 C 345 695.5 380 680 380 645","stroke":"#cecffd","strokeWidth":20,"tracks":[{"prop":"trimEnd","op":"set","keys":[[-0.202,0,"linear"],[0.682,1,[0.5,0,0.75,0.75]]]}]}
 ]}
