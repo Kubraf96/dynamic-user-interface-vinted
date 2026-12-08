@@ -1,6 +1,7 @@
 import { Arimo, Fraunces, Geist, Geist_Mono, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
+import PhoneFrame from "@/components/PhoneFrame";
 import LoadingScreen from "@/components/LoadingScreen";
 import "./globals.css";
 
@@ -40,10 +41,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${fraunces.variable} ${arimo.variable}`}>
       <body>
-        <LoadingScreen />
-        <Header title="Mine ordrer" showArrow />
-        {children}
-        <BottomNav />
+        <PhoneFrame>
+          <LoadingScreen />
+          <Header title="Mine ordrer" showArrow />
+          {children}
+          <BottomNav />
+        </PhoneFrame>
       </body>
     </html>
   );

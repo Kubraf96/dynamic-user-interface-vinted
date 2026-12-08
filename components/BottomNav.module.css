@@ -43,15 +43,3 @@
   width: 1.5rem;
   height: 1.5rem;
 }
-
-@media (min-width: 48rem) {
-  .nav {
-    right: 1.5rem;
-    bottom: 1.25rem;
-    left: auto;
-    width: 34rem;
-    border: 1px solid var(--stroke-grey);
-    border-radius: 1.25rem;
-    box-shadow: 0 12px 40px rgba(23, 23, 23, 0.12);
-  }
-}

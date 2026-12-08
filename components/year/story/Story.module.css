@@ -22,17 +22,6 @@
   transform-origin: 50% 0;
 }
 
-@media (min-width: 600px) {
-  .story {
-    background: color-mix(in srgb, var(--background), #000 35%);
-  }
-
-  .stage {
-    overflow: hidden;
-    border-radius: 32px;
-  }
-}
-
 .tap {
   position: absolute;
   inset: -200px;

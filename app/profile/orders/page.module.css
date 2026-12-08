@@ -1,6 +1,6 @@
 .page {
   max-width: none;
-  min-height: calc(100vh - 8rem);
+  min-height: calc(var(--screen-height) - 8rem);
   margin: 0;
   padding: 0 0 8.75rem;
   background: #ffffff;

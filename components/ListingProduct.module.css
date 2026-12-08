@@ -1,5 +1,5 @@
-.page { min-height: 100dvh; padding-bottom: 8.5rem; background: #fff; color: #171b1c; }
-.gallery { position: relative; height: min(66svh, 45rem); min-height: 24rem; overflow: hidden; background: #eef1f1; }
+.page { min-height: var(--screen-height); padding-bottom: 8.5rem; background: #fff; color: #171b1c; }
+.gallery { position: relative; height: min(calc(var(--screen-height) * 0.66), 45rem); min-height: 24rem; overflow: hidden; background: #eef1f1; }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 .noPhoto { display: grid; height: 100%; place-items: center; color: #657579; }
 .back, .more { position: absolute; top: max(1rem, env(safe-area-inset-top)); display: grid; width: 2.8rem; height: 2.8rem; place-items: center; border: 0; border-radius: 50%; background: #0003; color: #fff; text-decoration: none; }
@@ -44,4 +44,3 @@
 .purchaseButtons button { min-height: 3.2rem; border: 1px solid #007f89; border-radius: 0.6rem; background: white; color: #007f89; font: inherit; font-size: 1.15rem; font-weight: 600; }
 .purchaseButtons button:last-child { background: #007f89; color: white; }
 .purchaseBar a { display: block; margin-top: 0.65rem; color: #007f89; text-align: center; }
-@media (min-width: 48rem) { .page { max-width: 48rem; margin: 0 auto; } .gallery { height: 38rem; } .purchaseBar { right: auto; left: 50%; width: 48rem; transform: translateX(-50%); } }

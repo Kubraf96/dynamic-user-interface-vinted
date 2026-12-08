@@ -1,4 +1,8 @@
 :root {
+  /* The size of the phone screen the app is shown on */
+  --screen-width: 100vw;
+  --screen-height: 100dvh;
+
   --primary: #008ca1;
   --secondary: #edffe6;
   --accent-1: #ffa680;
@@ -60,7 +64,7 @@
 }
 
 body {
-  min-height: 100vh;
+  min-height: var(--screen-height);
   padding-bottom: 5.5rem;
   color: var(--black);
   background: var(--white);
@@ -123,4 +127,22 @@ a {
 .form-error {
   margin-bottom: 1rem;
   color: #d4380d;
+}
+
+/* On larger screens the whole app is shown in a phone-sized frame */
+@media (min-width: 600px) {
+  :root {
+    --screen-width: 393px;
+    --screen-height: min(100dvh, 852px);
+  }
+
+  body {
+    display: grid;
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+    /* The year story colours the body inline, which is meant for phones only */
+    background: #012e38 !important;
+    place-items: center;
+  }
 }

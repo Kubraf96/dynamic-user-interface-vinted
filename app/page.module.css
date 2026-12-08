@@ -308,7 +308,7 @@
   }
 }
 
-.shippingNote {
+.yearLink {
   position: fixed;
   z-index: 45;
   right: 0;
@@ -318,22 +318,24 @@
   align-items: center;
   justify-content: space-between;
   min-height: 3.75rem;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid #e4e7e8;
-  background: #f4f6f6;
-  color: #31484c;
-  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent-2);
+  color: var(--white);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
 }
 
-.shippingNote button {
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
-  background: transparent;
-  color: #31484c;
+.yearLink strong {
+  display: block;
+  font-family: var(--font-family-display);
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+.yearLinkArrow {
   font-size: 1.75rem;
   line-height: 1;
-  cursor: pointer;
 }
 
 .visuallyHidden {

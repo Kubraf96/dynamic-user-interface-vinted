@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: var(--padding-md);
   max-width: 393px;
-  min-height: calc(100vh - 4.25rem);
+  min-height: calc(var(--screen-height) - 4.25rem);
   margin: 0 auto;
   padding: var(--padding-md) 0 var(--padding-xl);
   background: var(--white);

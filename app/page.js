@@ -88,9 +88,13 @@ export default async function Home({ searchParams }) {
         </section>
       )}
 
-      <aside className={styles.shippingNote} role="note">
-        <span>Fragtgebyrer vil blive tilføjet ved betaling.</span>
-      </aside>
+      <Link className={styles.yearLink} href="/profile/year">
+        <span>
+          <strong>Året der gik</strong>
+          Se tilbage på dit 2026 på Vinted
+        </span>
+        <span className={styles.yearLinkArrow} aria-hidden="true">›</span>
+      </Link>
     </main>
   );
 }

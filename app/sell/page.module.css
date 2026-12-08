@@ -1,5 +1,5 @@
 .page {
-  min-height: calc(100dvh - 4.25rem);
+  min-height: calc(var(--screen-height) - 4.25rem);
   padding: 1.7rem 1rem 2.5rem;
   background: #fff;
 }
@@ -44,8 +44,3 @@
 .submit:disabled { opacity: 0.65; cursor: wait; }
 .error { margin: 0; padding: 0.75rem; border-radius: 0.5rem; background: #fff3ef; color: #c83212; }
 .progress { margin: 0; color: #006b78; font-weight: 600; }
-
-@media (min-width: 48rem) {
-  .page { padding: 2rem 2.5rem 3rem; }
-  .form h2 { font-size: 2rem; }
-}

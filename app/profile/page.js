@@ -62,6 +62,11 @@ export default async function ProfilePage() {
 
       <nav className={styles.menu} aria-label="Profilmenu">
         <ProfileMenuItem
+          label="Året der gik"
+          icon="/profile-icons/year-icon.svg"
+          href="/profile/year"
+        />
+        <ProfileMenuItem
           label="Mine annoncer"
           icon="/profile-icons/order-icon.svg"
           href="/profile/listings"
@@ -87,11 +92,6 @@ export default async function ProfilePage() {
           label="Mine ordrer"
           icon="/profile-icons/order-icon.svg"
           href="/profile/orders"
-        />
-        <ProfileMenuItem
-          label="Året der gik"
-          icon="/profile-icons/year-icon.svg"
-          href="/profile/year"
         />
         <ProfileMenuItem
           label="Kampagneværktøj"

@@ -1,5 +1,5 @@
 .page { padding-bottom: 3rem; background: #fff; color: #171b1c; }
-.hero { position: relative; height: min(125vw, 42rem); background: #eef1f1; }
+.hero { position: relative; height: min(calc(var(--screen-width) * 1.25), 42rem); background: #eef1f1; }
 .hero > img { width: 100%; height: 100%; object-fit: cover; }
 .noImage { display: grid; width: 100%; height: 100%; place-items: center; color: #657579; }
 .back, .more { position: absolute; top: 1rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 0; border-radius: 50%; background: rgba(0,0,0,.25); color: #fff; text-decoration: none; }
@@ -33,4 +33,3 @@
 .confirm button { width: 100%; min-height: 3rem; margin-top: 0.5rem; border: 0; border-radius: 0.5rem; background: #f0f2f2; color: #171b1c; font: inherit; }
 .confirm .danger { background: #fff0ef; }
 .status { display: none; }
-@media (min-width: 48rem) { .page { max-width: 48rem; margin: 0 auto; } .hero { height: 36rem; } }

@@ -69,13 +69,3 @@
   position: absolute;
   right: 1.25rem;
 }
-
-@media (min-width: 48rem) {
-  .header {
-    border-bottom: 1px solid #ededed;
-  }
-
-  .inner {
-    min-height: 5.25rem;
-  }
-}

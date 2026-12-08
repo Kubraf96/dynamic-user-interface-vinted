@@ -1,4 +1,4 @@
-.page { min-height: calc(100dvh - 4.75rem); padding: 0 0 6rem; background: #fff; }
+.page { min-height: calc(var(--screen-height) - 4.75rem); padding: 0 0 6rem; background: #fff; }
 .profileHeader { position: relative; display: flex; height: 4.25rem; align-items: center; justify-content: center; border-bottom: 1px solid #e0e2e2; }
 .profileHeader h1 { margin: 0; font-size: 1.55rem; font-weight: 600; }
 .back { position: absolute; left: 1.1rem; display: grid; width: 2.5rem; height: 2.5rem; align-items: center; }
@@ -35,4 +35,3 @@
 .delete { min-height: 2.5rem; margin-top: 0.45rem; padding: 0.3rem 0.8rem; border: 0; border-radius: 0.45rem; background: #a92d20; color: white; font: inherit; cursor: pointer; }
 .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .row > div { display: flex; flex-direction: column; gap: 0.4rem; }
-@media (min-width: 48rem) { .page { max-width: 64rem; margin: 0 auto; } .content { padding-right: 2rem; padding-left: 2rem; } .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

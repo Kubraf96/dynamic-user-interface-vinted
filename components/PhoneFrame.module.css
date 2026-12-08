@@ -1,0 +1,19 @@
+@media (min-width: 600px) {
+  .phone {
+    position: relative;
+    width: var(--screen-width);
+    height: var(--screen-height);
+    overflow: hidden;
+    border-radius: 32px;
+    background: var(--white);
+    /* Keeps position: fixed elements (navbar, dialogs, story) inside the frame */
+    transform: translateZ(0);
+  }
+
+  .screen {
+    height: 100%;
+    padding-bottom: 5.5rem;
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+}

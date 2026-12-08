@@ -8,6 +8,6 @@
 }
 
 .animation {
-  width: min(24rem, 75vw);
+  width: min(24rem, calc(var(--screen-width) * 0.75));
   height: auto;
 }
