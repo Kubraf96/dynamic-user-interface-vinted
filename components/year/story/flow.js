@@ -38,7 +38,7 @@ const dissolve = (seconds) => ({ dissolve: seconds });
 //   exit    – tracks that fly the scene's card out before the next scene starts
 //   overlay – a scene that dissolves in on top
 export const flow = [
-  { id: "intro", scene: intro, after: 3.5 },
+  { id: "intro", scene: intro, after: 6, skippable: true },
   {
     id: "velkommen",
     scene: velkommen,
