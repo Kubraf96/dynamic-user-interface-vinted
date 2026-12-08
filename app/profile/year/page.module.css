@@ -165,3 +165,18 @@
   background: #fcfcff;
   color: var(--accent-2);
 }
+
+/* Phones narrower than the design */
+@media (max-width: 376px) {
+  .page {
+    padding-inline: var(--padding-sm);
+  }
+}
+
+@media (max-width: 359px) {
+  .jeans,
+  .boots,
+  .cardigan {
+    zoom: 0.7;
+  }
+}

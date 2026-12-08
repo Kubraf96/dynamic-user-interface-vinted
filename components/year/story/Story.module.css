@@ -117,8 +117,11 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 393px;
+  color: var(--white);
   pointer-events: none;
+  transform: translateY(var(--top-y, 0)) scale(var(--top-scale, 1));
+  transform-origin: 0 0;
   font-family: var(--font-family-primary);
 }
 

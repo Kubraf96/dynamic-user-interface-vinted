@@ -12,6 +12,8 @@ const STAGE_WIDTH = 393;
 const STAGE_HEIGHT = 855;
 // The top of the Figma frames only holds the phone's status bar, so that part may be cut off on short screens
 const STATUS_BAR = 43;
+// The distance from the top of the Figma frame to the progress bar
+const PROGRESS_TOP = 58;
 
 /** Scales the Figma frame so it fits the screen. */
 function useStageScale(ref) {
@@ -21,7 +23,13 @@ function useStageScale(ref) {
       const scale = Math.min(clientWidth / STAGE_WIDTH, clientHeight / (STAGE_HEIGHT - STATUS_BAR));
       const spare = clientHeight / scale - STAGE_HEIGHT;
       ref.current.style.setProperty("--scale", scale);
-      ref.current.style.setProperty("--top", `${spare > 0 ? (spare / 2) * scale : spare * scale}px`);
+      const top = spare > 0 ? (spare / 2) * scale : spare * scale;
+      ref.current.style.setProperty("--top", `${top}px`);
+
+      // The progress bar always fills the width of the screen, also when the frame is narrower than that
+      const topScale = clientWidth / STAGE_WIDTH;
+      ref.current.style.setProperty("--top-scale", topScale);
+      ref.current.style.setProperty("--top-y", `${top + PROGRESS_TOP * (scale - topScale)}px`);
     }
 
     fit();
@@ -143,9 +151,9 @@ export default function Story() {
             </div>
           ))}
         </div>
-        {progress && <StoryTop progress={progress} />}
         <p className={styles.notice} role="status">{notice}</p>
       </div>
+      {progress && <StoryTop progress={progress} />}
     </main>
   );
 }
