@@ -152,15 +152,15 @@
           {"prop":"scale","op":"set","keys":[[0.5,[5,5],[0.45,0.08,0.76,0.56]],[0.67,[0.131,0.131],"hold"],[2,[5,5],[0.45,0.08,0.76,0.56]],[2.19,[0.131,0.131],"hold"],[3.48,[5,5],[0.45,0.08,0.76,0.56]],[3.81,[0.131,0.131],"hold"],[5.05,[5,5],[0.45,0.08,0.76,0.56]],[5.25,[0.131,0.131],"hold"],[6.45,[5,5],[0.45,0.08,0.76,0.56]],[6.78,[0.131,0.131],"hold"],[7.18,[0.778,0.778],[0.45,0.08,0.76,0.56]]]}
         ]}
     ]},
-  {"name":"Vi har lige én sidste ting!","m":[1,0,0,1,40,330],"size":[323,28],"type":"text","text":"Vi har lige én sidste ting!","font":"cooper","weight":900,"fontSize":24,"color":"#fefefe","lineHeight":28,"align":"center","nowrap":true,
+  {"name":"Vi har lige én sidste ting!","m":[1,0,0,1,35,327],"size":[323,96],"type":"text","text":"Vi har lige én sidste ting!","font":"body","weight":600,"fontSize":38,"color":"#fefefe","lineHeight":48,"align":"center",
     "tracks": [
       {"prop":"opacity","op":"multiply","keys":[[0.815,0,[0,0,0.58,1]],[1.675,1,[0,0,0.58,1]]]}
     ]},
-  {"name":"Vi har bygget en tidsmaskine til dig.","m":[1,0,0,1,20,374],"size":[363,24],"type":"text","text":"Vi har bygget en tidsmaskine til dig.","font":"body","weight":500,"fontSize":20,"color":"#fefefe","lineHeight":24,"align":"center","nowrap":true,
+  {"name":"Vi har bygget en tidsmaskine til dig.","m":[1,0,0,1,15,439],"size":[363,28],"type":"text","text":"Vi har bygget en tidsmaskine til dig.","font":"body","weight":500,"fontSize":18,"color":"#fefefe","lineHeight":28,"align":"center","nowrap":true,
     "tracks": [
       {"prop":"opacity","op":"multiply","keys":[[2.226,0,[0,0,0.58,1]],[2.726,1,[0,0,0.58,1]]]}
     ]},
-  {"name":"Vi ses i 2023.","m":[1,0,0,1,20,411],"size":[363,24],"type":"text","text":"Vi ses i {firstListing.year}.","font":"body","weight":500,"fontSize":20,"color":"#fefefe","lineHeight":24,"align":"center","nowrap":true,
+  {"name":"Vi ses i 2023.","m":[1,0,0,1,15,480],"size":[363,28],"type":"text","text":"Vi ses i {firstListing.year}.","font":"body","weight":500,"fontSize":18,"color":"#fefefe","lineHeight":28,"align":"center","nowrap":true,
     "tracks": [
       {"prop":"opacity","op":"multiply","keys":[[3.609,0,[0,0,0.58,1]],[4.109,1,[0,0,0.58,1]]]}
     ]}
