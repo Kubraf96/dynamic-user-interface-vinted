@@ -39,7 +39,7 @@ export function unlockStoryMusic() {
   if (mutedStore.get()) return;
   const music = getStoryMusic();
   music?.unlock();
-  music?.setScene("feelGoodIntro", 0);
+  music?.setScene("main", 0);
   music?.start();
 }
 

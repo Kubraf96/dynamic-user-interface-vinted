@@ -22,10 +22,10 @@ export default function useStoryMusic(index, sceneId, exiting) {
     const music = musicRef.current;
     if (!music) return;
     const starting = !music.playing;
-    const { section, level, sfx } = soundFor(sceneRef.current);
-    music.setScene(section, level);
+    const { section, level, sfx, holdMusic, bells } = soundFor(sceneRef.current);
+    music.setScene(section, level, bells);
     music.start();
-    if (starting) music.playEffects(sfx);
+    if (starting) music.playEffects(sfx, { holdMusic });
   }, []);
 
   useEffect(() => {
@@ -68,13 +68,16 @@ export default function useStoryMusic(index, sceneId, exiting) {
     sceneRef.current = sceneId;
     const music = musicRef.current;
     if (!music) return;
-    const { section, level, sfx } = soundFor(sceneId);
-    music.setScene(section, level);
-    music.playEffects(sfx);
+    const { section, level, sfx, holdMusic, bells } = soundFor(sceneId);
+    music.setScene(section, level, bells);
+    music.playEffects(sfx, { holdMusic });
   }, [index, sceneId]);
 
   useEffect(() => {
-    if (exiting) musicRef.current?.playEffects(soundFor(sceneId).exit);
+    if (exiting) {
+      const { exit, holdMusic } = soundFor(sceneId);
+      musicRef.current?.playEffects(exit, { holdMusic });
+    }
   }, [exiting, sceneId]);
 
   function toggleMuted() {

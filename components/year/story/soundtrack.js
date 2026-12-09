@@ -13,9 +13,9 @@
 const cardExit = [[0, "swish", { length: 0.45, down: true, level: 0.06 }]];
 
 export const soundtrack = {
-  // Feel Good plays from the opening through "Lad os spole tiden tilbage"
+  // The shared funk track continues from the opening through the story
   intro: {
-    section: "feelGoodIntro",
+    section: "main",
     level: 0,
     sfx: [
       [0, "draw", { length: 2.1, pan: -0.3 }],
@@ -25,7 +25,7 @@ export const soundtrack = {
   },
   // The card swings in from the top right, overshoots and settles, while the loops draw around it
   velkommen: {
-    section: "feelGoodIntro",
+    section: "main",
     level: 1,
     sfx: [
       [0, "swish", { length: 0.6, from: 0.8, to: 0 }],
@@ -35,7 +35,7 @@ export const soundtrack = {
     exit: cardExit,
   },
   klar: {
-    section: "feelGoodIntro",
+    section: "main",
     level: 1,
     sfx: [
       [0, "swish", { length: 0.6, from: -0.8, to: 0 }],
@@ -45,28 +45,31 @@ export const soundtrack = {
     exit: cardExit,
   },
 
-  // The Denimjakke reveal uses the recorded background music
-  "foerste-koeb-intro": { section: "feelGoodIntro", sfx: [[0, "draw", { length: 4 }], [0.3, "ding", { note: 78 }]] },
+  // Keep the shared funk track running through the Denimjakke reveal
+  "foerste-koeb-intro": { section: "main", sfx: [[0, "draw", { length: 4 }], [0.3, "ding", { note: 78 }]] },
   // The clock roll spins back up into place and settles
-  "ur-tilbage": { section: "feelGoodIntro", sfx: [[0, "rewind", { length: 2.5 }], [2.49, "land", { level: 0.12 }]] },
+  "ur-tilbage": {
+    section: "main",
+    sfx: [[0, "rewind", { length: 2.5 }], [2.49, "land", { level: 0.12 }], [2.49, "ding", { note: 74, level: 0.06 }]],
+  },
   // The sticker is slapped down from larger than life
   "foerste-koeb": { section: "main", sfx: [[0.12, "pop"], [0.25, "reveal"], [0.3, "draw", { length: 5.7 }]] },
   "hoejdepunkt-intro": {
-    section: "feelGoodIntro",
+    section: "main",
     sfx: [[0, "draw", { length: 3.5 }], [0.46, "ding", { note: 78 }], [1.75, "ding", { note: 83 }]],
   },
-  "hurtigste-salg-intro": { section: "feelGoodIntro", sfx: [[0.08, "draw", { length: 3.8 }], [0.22, "ding", { note: 81 }]] },
+  "hurtigste-salg-intro": { section: "main", sfx: [[0.08, "draw", { length: 3.8 }], [0.22, "ding", { note: 81 }]] },
   // The clothes shake while a drum roll builds; then they shrink away and the sold item grows out of a glow
   "hurtigste-salg-spinner": {
-    section: "feelGoodIntro",
+    section: "main",
     sfx: [[0, "drumroll", { length: 5.3 }], [5.0, "swish", { length: 0.9, down: true, level: 0.035 }], [5.3, "tada"]],
   },
-  "hurtigste-salg": { section: "feelGoodIntro", sfx: [[0.1, "shimmer"]] },
-  "on-fire-intro": { section: "feelGoodIntro", sfx: [[0.08, "draw", { length: 3.8 }], [0.1, "ding", { note: 83 }]] },
-  "on-fire": { section: "feelGoodIntro", sfx: [[0, "crackle", { length: 1.8 }], [0.2, "reveal"], [0, "draw", { length: 5.7 }]] },
+  "hurtigste-salg": { section: "main" },
+  "on-fire-intro": { section: "main", sfx: [[0.08, "draw", { length: 3.8 }], [0.1, "ding", { note: 83 }]] },
+  "on-fire": { section: "main", sfx: [[0, "crackle", { length: 1.8 }], [0.2, "reveal"], [0, "draw", { length: 5.7 }]] },
 
   // Feel Good returns for the chapters before the surprise package
-  "personlighed-intro": { section: "feelGoodIntro", level: 0, sfx: [[0, "draw", { length: 3.2 }]] },
+  "personlighed-intro": { section: "main", level: 0, sfx: [[0, "draw", { length: 3.2 }]] },
   // Pakkemusik plays from the surprise intro through the window shopper reveal
   "lukket-pakke": {
     section: "package",
@@ -74,7 +77,7 @@ export const soundtrack = {
     sfx: [[0, "swish", { length: 0.58, from: -0.8, to: 0 }], [0.58, "land"], [1.4, "knock"]],
   },
   "klippet-pakke": { section: "package", level: 2, sfx: [[0, "cut"]] },
-  "aaben-pakke": { section: "package", level: 3, sfx: [[0, "rustle", { length: 0.6 }], [0.3, "open"]] },
+  "aaben-pakke": { section: "package", level: 3, bells: false, sfx: [[0, "rustle", { length: 0.6 }], [0.3, "open"]] },
   // The box drops away while the window pops out of it
   personlighed: {
     section: "package",
@@ -111,19 +114,10 @@ export const soundtrack = {
   "tidsmaskine-2023": { section: "time", level: 2, sfx: [[0, "arrive"], [1.99, "shimmer", { length: 0.5 }]] },
 
   // The ending
-  "sikke-et-aar": { section: "feelGoodEnding", sfx: [[0, "shimmer", { length: 0.5, count: 7 }], [0.3, "reveal"]] },
+  "sikke-et-aar": { section: "main" },
   // The things float in one after another, then the headline drops in
   "vi-ses": {
-    section: "feelGoodEnding",
-    sfx: [
-      [0.5, "ding", { note: 74, level: 0.025, pan: -0.4 }],
-      [0.64, "ding", { note: 78, level: 0.025, pan: 0.3 }],
-      [0.81, "ding", { note: 81, level: 0.025, pan: -0.2 }],
-      [1.0, "ding", { note: 85, level: 0.025, pan: 0.4 }],
-      [1.23, "ding", { note: 86, level: 0.025, pan: 0 }],
-      [1, "draw", { length: 2.4, level: 0.008 }],
-      [2.02, "swish", { length: 1.6, down: true, level: 0.025 }],
-    ],
+    section: "main",
   },
 };
 
@@ -135,14 +129,21 @@ const silentEffectsScenes = new Set([
   "foerste-koeb",
   "hoejdepunkt-intro",
   "hurtigste-salg-intro",
-  "hurtigste-salg-spinner",
-  "hurtigste-salg",
   "on-fire-intro",
   "on-fire",
   "personlighed-intro",
 ]);
+const steadyDuckScenes = new Set([
+  "card-stacking-intro",
+  "card-stacking-1",
+  "card-stacking-2",
+  "card-stacking-3",
+  "card-stacking-4",
+  "card-stacking-ud",
+]);
 
 export const soundFor = (id) => {
   const sound = soundtrack[id] ?? { section: "main" };
-  return silentEffectsScenes.has(id) ? { ...sound, sfx: [], exit: [] } : sound;
+  const withEffects = silentEffectsScenes.has(id) ? { ...sound, sfx: [], exit: [] } : sound;
+  return { ...withEffects, holdMusic: steadyDuckScenes.has(id) };
 };

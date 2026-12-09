@@ -1,15 +1,14 @@
 // Background music and sound effects for "Året der gik", played with the Web Audio API.
 //
-// Most of the story plays the recorded main music (public/audio/background-music.mp3). The intro, the surprise
-// package and the time machine have music of their own, made live in code: upbeat bossa pop, a curious sound design
-// piece and driving electronic music. The live sections share one key (D major) and a four-note motif, and can be
-// played at levels 0–3, which add layers as a part of the story builds up. Moving to another section crossfades.
+// Most of the story uses the supplied funk track. The surprise package and time machine keep their own live
+// soundtracks. Section changes cut directly between tracks.
 //
 // Sound effects follow the animations: soundtrack.js lists, for every scene, which effect plays at which second.
 
 const LOOKAHEAD = 0.12; // seconds of notes scheduled ahead of time
 const VOLUME = 0.34;
 const MUSIC_LEVEL = 0.78; // leave a little more room for sound effects
+const DUCKED_MUSIC_LEVEL = 0.28;
 const CROSSFADE = 0; // cut the outgoing music immediately when a new section starts
 
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
@@ -112,7 +111,7 @@ const packageSection = {
   bpm: [92, 92, 92, 92],
   bars: 2,
   fadeIn: 2.5,
-  play({ k, out, bar, beat, t, level, dur }) {
+  play({ k, out, bar, beat, t, level, dur, bells = true }) {
     const barLength = dur * 16;
 
     if (level < 3) {
@@ -120,7 +119,7 @@ const packageSection = {
         k.pad(out, t, PACKAGE_PAD, 0.03, barLength * 2 + 0.4, { cutoff: [500, 700, 950][level], attack: 1.2, release: 1.2 });
       }
       if (Math.random() < [0.2, 0.3, 0.5][level]) k.tick(out, t + Math.random() * dur * 0.5, 1500 + Math.random() * 5000, 0.04);
-      if (beat % 4 === 2 && Math.random() < 0.3) {
+      if (bells && beat % 4 === 2 && Math.random() < 0.3) {
         k.bell(out, t, pick(PACKAGE_BELLS), 0.03, 2.2, { ratio: 3.5, index: 0.8, reverb: 0.7, echo: 0.3 });
       }
     }
@@ -146,8 +145,8 @@ const packageSection = {
       }
       if (beat === 0 || beat === 8) k.kick(out, t, 0.28);
       if (beat % 4 === 2) k.hat(out, t, 0.025, 0.05);
-      for (const [at, note] of MOTIF) if (at === beat) k.bell(out, t, note, 0.045, 1.6, { echo: 0.3 });
-      if (beat % 4 === 2 && Math.random() < 0.15) {
+      if (bells) for (const [at, note] of MOTIF) if (at === beat) k.bell(out, t, note, 0.045, 1.6, { echo: 0.3 });
+      if (bells && beat % 4 === 2 && Math.random() < 0.15) {
         k.bell(out, t, pick(PACKAGE_BELLS), 0.025, 2, { ratio: 3.5, index: 0.8, reverb: 0.7 });
       }
     }
@@ -199,16 +198,12 @@ const time = {
   },
 };
 
-
 /**
- * 4. The main music: the recording in public/audio, looped. It is mastered loud, so it is turned down to sit under
- * the sound effects, and the loop skips the two seconds of silence at its end.
+ * Shared recorded funk track for the feel-good and main sections, looped under the story.
  */
-const main = { src: "/audio/background-music.mp3", volume: 0.6, loopEnd: 146.4, fadeIn: 1.5 };
-const feelGoodIntro = { src: "/audio/feel-good.wav", volume: 0.6, fadeIn: 1.5 };
-const feelGoodEnding = { src: "/audio/feel-good.wav", volume: 0.6, fadeIn: 1.5 };
+const main = { src: "/audio/sub_clair-funk-548337.mp3", volume: 0.6, fadeIn: 0 };
 
-export const SECTIONS = { bossa, package: packageSection, time, main, feelGoodIntro, feelGoodEnding };
+export const SECTIONS = { bossa, package: packageSection, time, main };
 
 // ─── Sound effects ───────────────────────────────────────────────────────────────────────────────────────────────
 // Each takes the time it starts and the options given in soundtrack.js. `pan` runs from -1 (left) to 1 (right).
@@ -255,12 +250,15 @@ const EFFECTS = {
   /** The clock roll winding back: a ratchet that speeds up and slows down again */
   rewind: (k, out, t, { length = 2.5 }) => {
     let at = 0;
+    let tick = 0;
     while (at < length) {
       const progress = at / length;
-      k.noiseHit(out, t + at, "bandpass", 2600 + progress * 1200, 0.05, 0.012, { q: 6 });
+      k.noiseHit(out, t + at, "bandpass", 2600 + progress * 1400, 0.085, 0.022, { q: 6 });
+      if (tick % 4 === 0) k.tick(out, t + at, 2200 + progress * 2400, 0.06);
       at += 0.09 - Math.sin(progress * Math.PI) * 0.065;
+      tick += 1;
     }
-    k.whoosh(out, t, length, 0.025, 0, 0, false);
+    k.whoosh(out, t, length, 0.05, 0, 0, false);
   },
 
   /** A brushed drum roll that grows towards the reveal */
@@ -298,7 +296,6 @@ const EFFECTS = {
   open: (k, out, t) => {
     k.whoosh(out, t, 1.5, 0.04, 0, 0, true);
     k.sub(out, t, 38, 0.25, 1.5);
-    CASCADE.forEach((note, i) => k.bell(out, t + i * 0.07, note + 12, 0.04, 1.8, { echo: 0.35 }));
   },
 
   /** The time machine powering up */
@@ -329,12 +326,12 @@ const EFFECTS = {
 
 /** A dry signal and sends to the reverb and echo, faded together */
 class Bus {
-  constructor(music, at, fadeIn, level = 1) {
+  constructor(music, at, fadeIn, level = 1, effects = false) {
     const { ctx } = music;
     this.dry = ctx.createGain();
     this.reverb = ctx.createGain();
     this.echo = ctx.createGain();
-    this.dry.connect(music.master);
+    this.dry.connect(effects ? music.master : music.musicGain);
     this.reverb.connect(music.reverb);
     this.echo.connect(music.echo);
     for (const node of this.nodes()) {
@@ -365,11 +362,12 @@ class Bus {
 
 /** One section playing on its own bus, so it can be cut independently from the next. */
 class Player {
-  constructor(music, name, level, at) {
+  constructor(music, name, level, at, bells = true) {
     this.music = music;
     this.name = name;
     this.section = SECTIONS[name];
     this.level = level;
+    this.bells = bells;
     this.bpm = this.section.bpm[level];
     this.step = 0;
     this.nextTime = at;
@@ -404,6 +402,7 @@ class Player {
       t: this.nextTime + swing,
       level: this.level,
       dur,
+      bells: this.bells,
     });
     this.nextTime += dur;
     this.step = (this.step + 1) % (16 * this.section.bars);
@@ -479,6 +478,9 @@ export default class StoryMusic {
 
     this.master = ctx.createGain();
     this.master.gain.value = 0;
+    this.musicGain = ctx.createGain();
+    this.musicGain.gain.value = 1;
+    this.musicGain.connect(this.master);
     const lowShelf = ctx.createBiquadFilter();
     lowShelf.type = "lowshelf";
     lowShelf.frequency.value = 110;
@@ -494,7 +496,7 @@ export default class StoryMusic {
     room.buffer = this.impulse(2.6);
     const roomLevel = ctx.createGain();
     roomLevel.gain.value = 0.3;
-    this.reverb.connect(room).connect(roomLevel).connect(this.master);
+    this.reverb.connect(room).connect(roomLevel).connect(this.musicGain);
 
     // A warm echo
     this.echo = ctx.createGain();
@@ -508,7 +510,7 @@ export default class StoryMusic {
     const echoLevel = ctx.createGain();
     echoLevel.gain.value = 0.25;
     this.echo.connect(delay).connect(tone).connect(feedback).connect(delay);
-    tone.connect(echoLevel).connect(this.master);
+    tone.connect(echoLevel).connect(this.musicGain);
     tone.connect(this.reverb);
 
     this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -602,15 +604,18 @@ export default class StoryMusic {
   }
 
   /** Plays a section at a level. Another section takes over immediately. */
-  setScene(name, level) {
+  setScene(name, level, bells = true) {
     const current = this.current;
     if (current?.name === name) {
-      current.level = level;
+      if (level !== undefined) current.level = level;
+      if (current instanceof Player) current.bells = bells;
       return;
     }
     const at = this.ctx.currentTime + 0.02;
     current?.fadeOut(at);
-    this.current = SECTIONS[name].src ? new TrackPlayer(this, name, at) : new Player(this, name, level, at);
+    this.current = SECTIONS[name].src
+      ? new TrackPlayer(this, name, at)
+      : new Player(this, name, level ?? 1, at, bells);
     this.players.push(this.current);
   }
 
@@ -618,7 +623,7 @@ export default class StoryMusic {
    * Plays a scene's sound effects, as [seconds after now, effect, options]. Effects still sounding from the scene
    * before are cut short, so tapping quickly through the story never leaves sounds behind.
    */
-  playEffects(list = []) {
+  playEffects(list = [], { holdMusic = false } = {}) {
     if (!this.timer || !this.running) return;
     const now = this.ctx.currentTime + 0.01;
     const previous = this.effects;
@@ -626,8 +631,65 @@ export default class StoryMusic {
       previous.fadeOut(now, 0.12);
       window.setTimeout(() => previous.disconnect(), 400);
     }
-    this.effects = new Bus(this, now, 0.005);
+    this.duckMusicForEffects(list, now, holdMusic);
+    this.effects = new Bus(this, now, 0.005, 1, true);
     for (const [at, name, options = {}] of list) EFFECTS[name]?.(this, this.effects, now + Math.max(0, at), options);
+  }
+
+  duckMusicForEffects(list, now, holdMusic = false) {
+    const gain = this.musicGain.gain;
+    gain.cancelScheduledValues(now);
+    if (holdMusic) {
+      gain.setValueAtTime(DUCKED_MUSIC_LEVEL, now);
+      return;
+    }
+    gain.setValueAtTime(1, now);
+    if (!list.length) {
+      gain.linearRampToValueAtTime(1, now + 0.04);
+      return;
+    }
+
+    const defaultDurations = {
+      draw: 2,
+      swish: 0.4,
+      land: 0.25,
+      pop: 0.12,
+      ding: 1.8,
+      reveal: 1.6,
+      tada: 1.4,
+      shimmer: 1.2,
+      rewind: 2.5,
+      drumroll: 5,
+      crackle: 1.5,
+      rustle: 0.5,
+      knock: 0.4,
+      cut: 0.8,
+      open: 1.8,
+      hum: 1.5,
+      flyby: 1.1,
+      warp: 3.6,
+      arrive: 2.2,
+    };
+    const intervals = list
+      .map(([at, name, options = {}]) => {
+        const start = now + Math.max(0, at);
+        const duration = Math.max(0.15, options.length ?? defaultDurations[name] ?? 0.5);
+        return { start, end: start + duration };
+      })
+      .sort((a, b) => a.start - b.start)
+      .reduce((merged, interval) => {
+        const previous = merged.at(-1);
+        if (previous && interval.start <= previous.end + 0.35) previous.end = Math.max(previous.end, interval.end);
+        else merged.push({ ...interval });
+        return merged;
+      }, []);
+
+    for (const { start, end } of intervals) {
+      gain.setValueAtTime(1, start);
+      gain.linearRampToValueAtTime(DUCKED_MUSIC_LEVEL, start + 0.05);
+      gain.setValueAtTime(DUCKED_MUSIC_LEVEL, end);
+      gain.linearRampToValueAtTime(1, end + 0.3);
+    }
   }
 
   schedule() {
