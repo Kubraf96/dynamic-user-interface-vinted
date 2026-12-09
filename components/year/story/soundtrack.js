@@ -1,6 +1,7 @@
 // What you hear during each scene of the story (see music.js):
-//   section – bossa (lounge), package (surprise package) or time (time machine)
-//   level   – 0–3, how many layers of the section play; raising it builds the music up
+//   section – main (the recorded main music), bossa (bossa pop, in the intro), package (surprise package) or
+//             time (time machine)
+//   level   – 0–3, for the sections made in code: how many layers play; raising it builds the music up
 //   sfx     – sound effects that follow the scene's animation: [second, effect, options]
 //             (the seconds are the keyframe times from Figma, so they line up with the motion)
 //   exit    – sound effects for the card flying out when the viewer taps on
@@ -12,6 +13,7 @@
 const cardExit = [[0, "swish", { length: 0.45, down: true, level: 0.06 }]];
 
 export const soundtrack = {
+  // The intro keeps its bossa pop
   intro: {
     section: "bossa",
     level: 0,
@@ -42,26 +44,26 @@ export const soundtrack = {
     ],
     exit: cardExit,
   },
-  "foerste-koeb-intro": { section: "bossa", level: 2, sfx: [[0, "draw", { length: 4 }], [0.3, "ding", { note: 78 }]] },
+
+  // From the first chapter on, the main music plays
+  "foerste-koeb-intro": { section: "main", sfx: [[0, "draw", { length: 4 }], [0.3, "ding", { note: 78 }]] },
   // The clock roll spins back up into place and settles
-  "ur-tilbage": { section: "bossa", level: 2, sfx: [[0, "rewind", { length: 2.5 }], [2.49, "land", { level: 0.12 }]] },
+  "ur-tilbage": { section: "main", sfx: [[0, "rewind", { length: 2.5 }], [2.49, "land", { level: 0.12 }]] },
   // The sticker is slapped down from larger than life
-  "foerste-koeb": { section: "bossa", level: 2, sfx: [[0.12, "pop"], [0.25, "reveal"], [0.3, "draw", { length: 5.7 }]] },
+  "foerste-koeb": { section: "main", sfx: [[0.12, "pop"], [0.25, "reveal"], [0.3, "draw", { length: 5.7 }]] },
   "hoejdepunkt-intro": {
-    section: "bossa",
-    level: 2,
+    section: "main",
     sfx: [[0, "draw", { length: 3.5 }], [0.46, "ding", { note: 78 }], [1.75, "ding", { note: 83 }]],
   },
-  "hurtigste-salg-intro": { section: "bossa", level: 2, sfx: [[0.08, "draw", { length: 3.8 }], [0.22, "ding", { note: 81 }]] },
+  "hurtigste-salg-intro": { section: "main", sfx: [[0.08, "draw", { length: 3.8 }], [0.22, "ding", { note: 81 }]] },
   // The clothes shake while a drum roll builds; then they shrink away and the sold item grows out of a glow
   "hurtigste-salg-spinner": {
-    section: "bossa",
-    level: 2,
+    section: "main",
     sfx: [[0, "drumroll", { length: 5.3 }], [5.0, "swish", { length: 0.9, down: true, level: 0.035 }], [5.3, "tada"]],
   },
-  "hurtigste-salg": { section: "bossa", level: 3, sfx: [[0.1, "shimmer"]] },
-  "on-fire-intro": { section: "bossa", level: 3, sfx: [[0.08, "draw", { length: 3.8 }], [0.1, "ding", { note: 83 }]] },
-  "on-fire": { section: "bossa", level: 3, sfx: [[0, "crackle", { length: 1.8 }], [0.2, "reveal"], [0, "draw", { length: 5.7 }]] },
+  "hurtigste-salg": { section: "main", sfx: [[0.1, "shimmer"]] },
+  "on-fire-intro": { section: "main", sfx: [[0.08, "draw", { length: 3.8 }], [0.1, "ding", { note: 83 }]] },
+  "on-fire": { section: "main", sfx: [[0, "crackle", { length: 1.8 }], [0.2, "reveal"], [0, "draw", { length: 5.7 }]] },
 
   // Surprise package
   "personlighed-intro": { section: "package", level: 0, sfx: [[0, "draw", { length: 3.2 }]] },
@@ -81,12 +83,12 @@ export const soundtrack = {
   },
 
   // Card stacking: each card is flicked off the pile to alternating sides
-  "card-stacking-intro": { section: "bossa", level: 2, sfx: [[0.52, "draw", { length: 4 }]] },
-  "card-stacking-1": { section: "bossa", level: 3, sfx: [[0, "land", { level: 0.1 }]] },
-  "card-stacking-2": { section: "bossa", level: 3, sfx: [[0.05, "swish", { length: 0.45, from: 0, to: -1 }]] },
-  "card-stacking-3": { section: "bossa", level: 3, sfx: [[0.05, "swish", { length: 0.45, from: 0, to: 1 }]] },
-  "card-stacking-4": { section: "bossa", level: 3, sfx: [[0.05, "swish", { length: 0.45, from: 0, to: -1 }]] },
-  "card-stacking-ud": { section: "bossa", level: 3, sfx: [[0, "swish", { length: 0.5, from: 0, to: 1 }]] },
+  "card-stacking-intro": { section: "main", sfx: [[0.52, "draw", { length: 4 }]] },
+  "card-stacking-1": { section: "main", sfx: [[0, "land", { level: 0.1 }]] },
+  "card-stacking-2": { section: "main", sfx: [[0.05, "swish", { length: 0.45, from: 0, to: -1 }]] },
+  "card-stacking-3": { section: "main", sfx: [[0.05, "swish", { length: 0.45, from: 0, to: 1 }]] },
+  "card-stacking-4": { section: "main", sfx: [[0.05, "swish", { length: 0.45, from: 0, to: -1 }]] },
+  "card-stacking-ud": { section: "main", sfx: [[0, "swish", { length: 0.5, from: 0, to: 1 }]] },
 
   // Time machine: it powers up, the clothes fly past, and it arrives in 2023
   tidsmaskine: { section: "time", level: 0, sfx: [[0.1, "hum", { length: 1.6 }]] },
@@ -108,12 +110,11 @@ export const soundtrack = {
   },
   "tidsmaskine-2023": { section: "time", level: 2, sfx: [[0, "arrive"], [1.99, "shimmer", { length: 0.5 }]] },
 
-  // The ending returns to the lounge
-  "sikke-et-aar": { section: "bossa", level: 2, sfx: [[0, "shimmer", { length: 0.5, count: 7 }], [0.3, "reveal"]] },
+  // The ending
+  "sikke-et-aar": { section: "main", sfx: [[0, "shimmer", { length: 0.5, count: 7 }], [0.3, "reveal"]] },
   // The things float in one after another, then the headline drops in
   "vi-ses": {
-    section: "bossa",
-    level: 1,
+    section: "main",
     sfx: [
       [0.5, "ding", { note: 74, level: 0.025, pan: -0.4 }],
       [0.64, "ding", { note: 78, level: 0.025, pan: 0.3 }],
@@ -126,4 +127,4 @@ export const soundtrack = {
   },
 };
 
-export const soundFor = (id) => soundtrack[id] ?? { section: "bossa", level: 1 };
+export const soundFor = (id) => soundtrack[id] ?? { section: "main" };

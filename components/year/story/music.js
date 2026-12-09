@@ -1,9 +1,9 @@
-// Background music and sound effects for "Året der gik", played live with the Web Audio API (no audio files).
+// Background music and sound effects for "Året der gik", played with the Web Audio API.
 //
-// Most of the story has a light bossa nova lounge: nylon guitar, upright bass, vibraphone, rim clicks and brushes.
-// The surprise package and the time machine have music of their own. All of it shares one key (D major) and a
-// four-note motif, so it still feels like one identity. A section can be played at levels 0–3, which add layers as
-// a part of the story builds up. Moving to another section crossfades on the next beat.
+// Most of the story plays the recorded main music (public/audio/background-music.mp3). The intro, the surprise
+// package and the time machine have music of their own, made live in code: upbeat bossa pop, a curious sound design
+// piece and driving electronic music. The live sections share one key (D major) and a four-note motif, and can be
+// played at levels 0–3, which add layers as a part of the story builds up. Moving to another section crossfades.
 //
 // Sound effects follow the animations: soundtrack.js lists, for every scene, which effect plays at which second.
 
@@ -22,8 +22,9 @@ const CASCADE = [62, 66, 69, 73, 76, 78, 81, 85];
 // ─── Sections ────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /**
- * 1. Bossa nova lounge. Each step is an eighth note (about 140 BPM in cut time), so one pattern of 16 steps is two
- * bars, and each chord lasts two bars.
+ * 1. Bossa pop, for the intro: the bossa nova guitar, bass and clave, sped up into an upbeat pop song with a catchy vibraphone
+ * hook, hand claps, tambourine and a kick that ends up four on the floor. Each step is a sixteenth note (about
+ * 116 BPM), so a pattern of 16 steps is one bar, and each chord lasts one bar.
  */
 const BOSSA_CHORDS = [
   { guitar: [54, 57, 61, 64], root: 38, fifth: 45 }, // Dmaj9
@@ -36,54 +37,64 @@ const BOSSA_CHORDS = [
   { guitar: [55, 59, 62, 64], root: 45, fifth: 40 }, // A7sus
 ];
 
-// A lazy vibraphone tune, one line of [eighth, note] per chord
+// The hook: a bouncy phrase that comes back (bars 1 and 5), is answered, and climbs to a pick-up at the end.
+// One line of [sixteenth, note] per bar.
 const BOSSA_MELODY = [
-  [[2, 76], [3, 78], [6, 81], [10, 78], [13, 76]],
-  [[0, 73], [6, 74], [8, 76], [11, 73]],
-  [[2, 78], [3, 79], [6, 83], [10, 81], [13, 79]],
-  [[0, 78], [6, 76], [8, 73], [11, 71]],
-  [[2, 74], [3, 78], [6, 81], [10, 83], [13, 81]],
-  [[0, 81], [6, 76], [8, 73], [11, 76]],
-  [[2, 74], [3, 76], [6, 78], [10, 79], [13, 83]],
-  [[0, 81], [6, 79], [8, 76], [12, 74]],
+  [[0, 78], [3, 78], [6, 76], [8, 78], [10, 81], [14, 78]],
+  [[2, 76], [4, 74], [6, 73], [8, 74], [11, 76]],
+  [[0, 79], [3, 79], [6, 78], [8, 79], [10, 83], [14, 79]],
+  [[2, 78], [4, 76], [6, 73], [8, 71], [12, 73]],
+  [[0, 78], [3, 78], [6, 76], [8, 78], [10, 81], [14, 83]],
+  [[2, 81], [4, 78], [6, 76], [8, 73], [11, 76]],
+  [[0, 74], [3, 76], [6, 78], [8, 79], [10, 81], [12, 83]],
+  [[0, 81], [3, 83], [6, 81], [8, 79], [10, 76], [14, 73]],
 ];
 
-const GUITAR = [0, 3, 6, 8, 10, 13]; // the syncopated comping
+const GUITAR = [0, 3, 6, 8, 10, 13]; // the syncopated bossa comping
 const CLAVE = [0, 3, 6, 10, 13]; // the rim clicks
-// The bass thumb: root and fifth in the dotted bossa rhythm, [eighth, "root" or "fifth" or "next", length]
+// The bass: root and fifth in the dotted bossa rhythm, [sixteenth, "root" or "fifth" or "next", length]
 const THUMB = [[0, "root", 3], [3, "fifth", 1], [4, "fifth", 3], [7, "root", 1], [8, "root", 3], [11, "fifth", 1], [12, "fifth", 3], [15, "next", 1]];
 
 const bossa = {
-  bpm: [68, 70, 70, 74],
+  bpm: [110, 114, 116, 118],
   bars: 8,
-  swing: 0.04,
-  fadeIn: 1.5,
+  swing: 0.08,
+  fadeIn: 1,
   play({ k, out, bar, beat, t, level, dur }) {
     const chord = BOSSA_CHORDS[bar];
     const next = BOSSA_CHORDS[(bar + 1) % 8];
 
-    if (GUITAR.includes(beat)) k.guitar(out, t, chord.guitar, beat === 0 ? 0.022 : 0.017);
+    if (GUITAR.includes(beat)) k.guitar(out, t, chord.guitar, beat === 0 ? 0.024 : 0.019);
 
     for (const [at, note] of BOSSA_MELODY[bar]) {
-      if (at === beat) k.vibes(out, t, note, level === 0 ? 0.035 : 0.045, 1.6, { echo: 0.15 });
+      if (at === beat) {
+        k.vibes(out, t, note, level === 0 ? 0.04 : 0.05, 1.1, { echo: 0.12 });
+        // At the top, the hook is doubled an octave up, like a chorus
+        if (level >= 3) k.vibes(out, t, note + 12, 0.018, 0.8, { pan: -0.3 });
+      }
     }
+
+    k.shaker(out, t, beat % 2 ? 0.016 : 0.008);
 
     if (level >= 1) {
       for (const [at, which, length] of THUMB) {
-        if (at === beat) k.upright(out, t, which === "next" ? next.root : chord[which], 0.2, dur * length);
+        if (at === beat) k.upright(out, t, which === "next" ? next.root : chord[which], 0.22, dur * length);
       }
-      k.shaker(out, t, beat % 2 ? 0.014 : 0.007);
+      if (beat === 0 || beat === 8 || (level >= 3 && beat % 4 === 0)) k.kick(out, t, level >= 3 ? 0.42 : 0.34);
+      if (beat === 4 || beat === 12) k.clap(out, t, level >= 2 ? 0.08 : 0.05);
     }
 
     if (level >= 2) {
-      if (CLAVE.includes(beat)) k.rim(out, t, 0.045);
-      if (beat % 4 === 0) k.kick(out, t, 0.16);
-      if (beat === 4 || beat === 12) k.brush(out, t, 0.025, dur * 3);
+      if (CLAVE.includes(beat)) k.rim(out, t, 0.04);
+      // A pop push into the next bar
+      if (beat === 14 && bar % 2) k.kick(out, t, 0.22);
+      // Tambourine on the off-beats
+      if (beat % 4 === 2) k.noiseHit(out, t, "highpass", 7000, 0.035, 0.09, { pan: 0.45 });
     }
 
-    // Lounge strings that swell in under the melody
+    // Strings that swell in under the chorus
     if (level >= 3 && beat === 0) {
-      k.pad(out, t, chord.guitar.map((note) => note + 12), 0.012, dur * 16, { cutoff: 1600, attack: 0.9, release: 0.8 });
+      k.pad(out, t, chord.guitar.map((note) => note + 12), 0.012, dur * 16, { cutoff: 1800, attack: 0.5, release: 0.6 });
     }
   },
 };
@@ -188,7 +199,13 @@ const time = {
 };
 
 
-export const SECTIONS = { bossa, package: packageSection, time };
+/**
+ * 4. The main music: the recording in public/audio, looped. It is mastered loud, so it is turned down to sit under
+ * the sound effects, and the loop skips the two seconds of silence at its end.
+ */
+const main = { src: "/audio/background-music.mp3", volume: 0.6, loopEnd: 146.4, fadeIn: 1.5 };
+
+export const SECTIONS = { bossa, package: packageSection, time, main };
 
 // ─── Sound effects ───────────────────────────────────────────────────────────────────────────────────────────────
 // Each takes the time it starts and the options given in soundtrack.js. `pan` runs from -1 (left) to 1 (right).
@@ -210,7 +227,7 @@ const EFFECTS = {
   /** A sticker or window popping into place */
   pop: (k, out, t, { level = 0.08, pan = 0 }) => k.pop(out, t, level, pan),
 
-  /** A soft vibraphone note: the lounge's version of an elevator ding */
+  /** A soft vibraphone note, like a gentle elevator ding */
   ding: (k, out, t, { note = 81, level = 0.04, pan = 0 }) => k.vibes(out, t, note, level, 1.8, { echo: 0.25, pan }),
 
   /** A short vibraphone run for a highlight */
@@ -387,6 +404,61 @@ class Player {
   }
 }
 
+/** A recorded piece of music, looped. It picks up where it left off when the story comes back to it. */
+class TrackPlayer {
+  constructor(music, name, at) {
+    this.music = music;
+    this.name = name;
+    this.section = SECTIONS[name];
+    this.level = 0;
+    this.nextTime = Infinity; // nothing to schedule step by step
+    this.endAt = null;
+    this.source = null;
+    this.bus = new Bus(music, at, this.section.fadeIn);
+    music
+      .recording(this.section.src)
+      .then((buffer) => this.begin(buffer, at))
+      .catch(() => {});
+  }
+
+  begin(buffer, at) {
+    const { ctx, positions } = this.music;
+    if (this.endAt !== null || ctx.state === "closed") return;
+    const { volume, loopEnd = buffer.duration } = this.section;
+    const start = Math.max(at, ctx.currentTime + 0.05);
+    const offset = (positions[this.name] ?? 0) % loopEnd;
+    const level = ctx.createGain();
+    level.gain.setValueAtTime(volume, start);
+    // Still loading when it was asked for: fade in by itself once it is ready
+    if (start > at + 0.1) {
+      level.gain.setValueAtTime(0, start);
+      level.gain.linearRampToValueAtTime(volume, start + 1);
+    }
+    this.source = ctx.createBufferSource();
+    this.source.buffer = buffer;
+    this.source.loop = true;
+    this.source.loopEnd = loopEnd;
+    this.source.connect(level).connect(this.bus.dry);
+    this.source.start(start, offset);
+    this.started = { time: start, offset, loopEnd };
+  }
+
+  fadeOut(at) {
+    this.bus.fadeOut(at, CROSSFADE);
+    this.endAt = at + CROSSFADE + 0.1;
+    if (!this.source) return;
+    const { time, offset, loopEnd } = this.started;
+    this.music.positions[this.name] = (offset + Math.max(0, at - time)) % loopEnd;
+    this.source.stop(this.endAt);
+  }
+
+  nextBeat() {
+    return this.music.ctx.currentTime + 0.05;
+  }
+
+  tick() {}
+}
+
 export default class StoryMusic {
   constructor() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -396,6 +468,8 @@ export default class StoryMusic {
     this.current = null;
     this.effects = null;
     this.timer = null;
+    this.recordings = new Map();
+    this.positions = {};
 
     this.master = ctx.createGain();
     this.master.gain.value = 0;
@@ -434,6 +508,24 @@ export default class StoryMusic {
     this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const samples = this.noise.getChannelData(0);
     for (let i = 0; i < samples.length; i += 1) samples[i] = Math.random() * 2 - 1;
+
+    // Start loading the main music right away, so it is ready by the time the story gets to it
+    this.recording(main.src).catch(() => {});
+  }
+
+  /** Downloads and decodes a recording once */
+  recording(src) {
+    if (!this.recordings.has(src)) {
+      const decoded = fetch(src)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Could not load ${src}`);
+          return response.arrayBuffer();
+        })
+        // The callback form also works in older Safari
+        .then((data) => new Promise((resolve, reject) => this.ctx.decodeAudioData(data, resolve, reject)));
+      this.recordings.set(src, decoded);
+    }
+    return this.recordings.get(src);
   }
 
   impulse(seconds) {
@@ -448,9 +540,36 @@ export default class StoryMusic {
 
   // ─── Playback ──────────────────────────────────────────────────────────────────────────────────────────────────
 
+  get playing() {
+    return this.timer !== null;
+  }
+
+  /** Whether the browser lets the music be heard yet */
+  get running() {
+    return this.ctx.state === "running";
+  }
+
+  /**
+   * Asks the browser to let the music play. This only works during a tap or key press, so it is called from those.
+   * On iPhone, sound from a web page is silenced by the ring/silent switch unless the page asks for "playback", and
+   * the audio only really starts once something has been played during the tap.
+   */
+  unlock() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch {
+      // Not supported: the switch decides
+    }
+    if (this.ctx.state !== "running") this.ctx.resume().catch(() => {});
+    const silence = this.ctx.createBufferSource();
+    silence.buffer = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
+    silence.connect(this.ctx.destination);
+    silence.start(0);
+  }
+
   start() {
+    this.unlock();
     if (this.timer) return;
-    this.ctx.resume();
     const soon = this.ctx.currentTime + 0.05;
     for (const player of this.players) player.nextTime = Math.max(player.nextTime, soon);
     this.fade(VOLUME, 1.5);
@@ -485,7 +604,7 @@ export default class StoryMusic {
     }
     const at = current && !current.endAt ? current.nextBeat() : this.ctx.currentTime + 0.05;
     current?.fadeOut(at);
-    this.current = new Player(this, name, level, at);
+    this.current = SECTIONS[name].src ? new TrackPlayer(this, name, at) : new Player(this, name, level, at);
     this.players.push(this.current);
   }
 
@@ -494,7 +613,7 @@ export default class StoryMusic {
    * before are cut short, so tapping quickly through the story never leaves sounds behind.
    */
   playEffects(list = []) {
-    if (!this.timer) return;
+    if (!this.timer || !this.running) return;
     const now = this.ctx.currentTime + 0.01;
     const previous = this.effects;
     if (previous) {

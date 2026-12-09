@@ -1,29 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import StoryMusic from "./music";
+import { getStoryMusic, mutedStore, releaseStoryMusic } from "./musicSession";
 import { soundFor } from "./soundtrack";
 
-const STORAGE_KEY = "year-story-muted";
-
-// The viewer's choice to turn the music off is remembered in the browser
-const listeners = new Set();
-const mutedStore = {
-  subscribe(listener) {
-    listeners.add(listener);
-    return () => listeners.delete(listener);
-  },
-  get: () => window.localStorage.getItem(STORAGE_KEY) === "true",
-  getServer: () => false,
-  set(value) {
-    window.localStorage.setItem(STORAGE_KEY, String(value));
-    listeners.forEach((listener) => listener());
-  },
-};
+// Taps that browsers count as permission to play sound. On phones, pointerdown alone does not count.
+const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
 
 /**
- * Plays the background music while the story is open. Browsers only allow sound after the viewer has interacted with
- * the page, so the music starts at the first tap or key press, or when the sound is turned on with the button.
+ * Plays the music while the story is open. It starts with the first scene when the "Start nu" tap has already
+ * unlocked the sound; otherwise (e.g. when the page is opened directly) at the viewer's first tap or key press.
  */
 export default function useStoryMusic(index, sceneId, exiting) {
   const musicRef = useRef(null);
@@ -32,34 +18,38 @@ export default function useStoryMusic(index, sceneId, exiting) {
   const muted = useSyncExternalStore(mutedStore.subscribe, mutedStore.get, mutedStore.getServer);
 
   const play = useCallback(() => {
-    if (!musicRef.current) {
-      if (!window.AudioContext && !window.webkitAudioContext) return;
-      musicRef.current = new StoryMusic();
-    }
-    const { section, level } = soundFor(sceneRef.current);
-    musicRef.current.setScene(section, level);
-    musicRef.current.start();
+    musicRef.current ??= getStoryMusic();
+    const music = musicRef.current;
+    if (!music) return;
+    const starting = !music.playing;
+    const { section, level, sfx } = soundFor(sceneRef.current);
+    music.setScene(section, level);
+    music.start();
+    if (starting) music.playEffects(sfx);
   }, []);
 
   useEffect(() => {
     if (muted) return undefined;
-    window.addEventListener("pointerdown", play, { once: true });
-    window.addEventListener("keydown", play, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", play);
-      window.removeEventListener("keydown", play);
-    };
+    play();
+
+    function onGesture() {
+      play();
+      if (musicRef.current?.running) GESTURES.forEach((name) => window.removeEventListener(name, onGesture));
+    }
+
+    GESTURES.forEach((name) => window.addEventListener(name, onGesture));
+    return () => GESTURES.forEach((name) => window.removeEventListener(name, onGesture));
   }, [muted, play]);
 
   useEffect(
     () => () => {
-      musicRef.current?.dispose();
+      releaseStoryMusic();
       musicRef.current = null;
     },
     [],
   );
 
-  // Silent while the tab is in the background
+  // Silent while the tab or the phone's browser is in the background
   useEffect(() => {
     function onVisibilityChange() {
       if (!musicRef.current || muted) return;

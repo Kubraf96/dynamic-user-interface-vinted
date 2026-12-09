@@ -1,4 +1,4 @@
-import Link from "next/link";
+import StartStoryLink from "@/components/year/StartStoryLink";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -58,9 +58,9 @@ export default function YearOverviewPage() {
                   <p>Året der gik {milestone.year}</p>
                 </div>
                 {milestone.href ? (
-                  <Link href={milestone.href} className={styles.cta}>
+                  <StartStoryLink href={milestone.href} className={styles.cta}>
                     {milestone.cta}
-                  </Link>
+                  </StartStoryLink>
                 ) : (
                   <span className={styles.cta} aria-disabled="true" title="Kommer snart">
                     {milestone.cta}
