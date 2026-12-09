@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./Story.module.css";
 
-const CHAPTERS = 9;
+const CHAPTERS = 8;
 
 /** Progress bar, title and close button. The current chapter fills up one step at a time. */
 export default function StoryTop({ progress }) {
