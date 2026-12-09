@@ -1,7 +1,7 @@
 // Small keyframe engine for the motion data in ./scenes (exported from Figma).
 // A track is { prop, op: "set" | "add" | "multiply", keys: [[seconds, value, easing], ...] }.
 // Layers scale around their centre, or around `origin` (a point in the parent) when they have one.
-// Layers with `loop` start over after that many seconds.
+// Layers with `loop` start over after that many seconds (with `sync`, in step across scenes).
 // As in Figma, the easing of a key describes the way *to* that key from the previous one.
 
 const bezierCache = new Map();
@@ -86,8 +86,10 @@ function stateAt(layer, time, extraTracks = []) {
 }
 
 /** CSS for a layer at a given time. Movement and rotation happen around the layer's centre, in its parent's space. */
-export function layerStyle(layer, time, extraTracks) {
-  const state = stateAt(layer, layer.loop ? time % layer.loop : time, extraTracks);
+export function layerStyle(layer, time, extraTracks, pageTime = time) {
+  // A `sync` loop follows the page clock instead of the scene's, so it carries on unbroken into the next scene
+  const loopTime = layer.sync ? pageTime : time;
+  const state = stateAt(layer, layer.loop ? loopTime % layer.loop : time, extraTracks);
   const [a, b, c, d, e, f] = layer.m;
   const halfWidth = layer.size[0] / 2;
   const halfHeight = layer.size[1] / 2;

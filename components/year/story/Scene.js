@@ -13,7 +13,7 @@ function paint(element, layer, time, exit, exitTime) {
   if (layer.id === "card" && exit) {
     extraTracks = exit.tracks.map((track) => ({ ...track, keys: track.keys.map(([seconds, ...rest]) => [seconds + exitTime, ...rest]) }));
   }
-  Object.assign(element.style, layerStyle(layer, time, extraTracks));
+  Object.assign(element.style, layerStyle(layer, time, extraTracks, performance.now() / 1000));
   if (layer.type === "path") {
     const trim = trimStyle(layer, time);
     if (trim) Object.assign(element.firstElementChild.style, trim);
