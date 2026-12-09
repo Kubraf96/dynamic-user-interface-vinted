@@ -14,14 +14,14 @@
               {"name":"219","m":[1,0,0,1,28,4],"size":[24,24],"type":"text","text":"{hit.likes}","font":"body","weight":400,"fontSize":14,"color":"#000000","lineHeight":24,"align":"left","nowrap":true}
             ]}
         ]},
-      {"name":"Tekst","m":[1,0,0,1,20,400],"size":[280,28],"type":"text","text":"Vi ser hvad du går efter...","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Tekst","m":[1,0,0,1,20,404],"size":[280,24],"type":"text","text":"Vi ser hvad du går efter...","font":"body","weight":500,"fontSize":16,"color":"#000000","lineHeight":24,"align":"center","nowrap":true},
       {"name":"Titel","m":[1,0,0,1,20,428],"size":[280,96],"type":"text","text":"Sort læderjakke og lidt attitude.","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":48,"align":"center"},
       {"name":"Tekst","m":[1,0,0,1,20,536],"size":[280,28],"type":"text","text":"Du er ikke alene 😎","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true}
     ]},
   {"name":"året der gik card","m":[0.9987,-0.0512,0.0512,0.9987,19.84,162],"size":[320,600],"radius":20,"type":"box","fill":"#ffa680",
     "children": [
       {"type":"grid","m":[1,0,0,1,0,0],"size":[320,600]},
-      {"name":"Tekst","m":[1,0,0,1,20,32],"size":[280,28],"type":"text","text":"Du har kastet et blik på","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Tekst","m":[1,0,0,1,20,36],"size":[280,24],"type":"text","text":"Du har kastet et blik på","font":"body","weight":500,"fontSize":16,"color":"#000000","lineHeight":24,"align":"center","nowrap":true},
       {"name":"Titel","m":[1,0,0,1,20,60],"size":[280,48],"type":"text","text":"{viewed.count} {viewed.item}","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":48,"align":"center","nowrap":true},
       {"name":"Tekst","m":[1,0,0,1,20,120],"size":[280,84],"type":"text","text":"Fordi man ved aldrig, hvor mange gæster der kunne komme 😅","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center"},
       {"name":"grøn skål","m":[1,0,0,1,0,228],"size":[320,340],"type":"box","clip":true,
@@ -33,7 +33,7 @@
   {"name":"året der gik card","m":[1,-0.0043,0.0043,1,33.7,155],"size":[320,600],"radius":20,"type":"box","fill":"#edffe6",
     "children": [
       {"type":"grid","m":[1,0,0,1,0,0],"size":[320,600]},
-      {"name":"Tekst","m":[1,0,0,1,20,32],"size":[280,28],"type":"text","text":"Du har liket","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Tekst","m":[1,0,0,1,20,36],"size":[280,24],"type":"text","text":"Du har liket","font":"body","weight":500,"fontSize":16,"color":"#000000","lineHeight":24,"align":"center","nowrap":true},
       {"name":"Titel","m":[1,0,0,1,20,60],"size":[280,48],"type":"text","text":"{favorites.topCount} {favorites.topItem}","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":48,"align":"center","nowrap":true},
       {"name":"Tekst","m":[1,0,0,1,20,120],"size":[280,84],"type":"text","text":"Fordi der selvfølgelig skal være en imaginary taske til hvert outfit 😏","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center"},
       {"name":"Brun taske","m":[1,0,0,1,11,252],"size":[306,292],"type":"image","images":[{"src":"/year/2026/brun-taske.webp","crop":[1,0.8082,0,0.115]}]}
@@ -63,7 +63,7 @@
       {"name":"baggrund","m":[0.9988,-0.0497,0.0497,0.9988,50,108.98],"size":[100.26,95.14],"type":"path","d":"M 75.7 0.4 L 69.3 0 L 61.1 2.9 L 55.8 3.1 L 44.9 6.2 L 31.6 4.7 L 23.8 4.9 L 14.4 3.7 L 12.5 4.9 L 12.5 9.8 L 14.6 11.1 L 15.4 15.2 L 10 28.1 L 10.5 29.9 L 9.6 34.9 L 6.8 44.3 L 7 48 L 4.1 56.4 L 3.9 59.1 L 4.9 61.1 L 1.2 73.6 L 1.6 75.7 L 0.8 76.9 L 0 83.2 L 1.6 87.1 L 0.4 93.1 L 0.8 94.9 L 3.5 95.1 L 4.7 92.3 L 6.4 92.7 L 7.6 91.7 L 7.4 90.4 L 5.5 89.4 L 5.1 85.7 L 9.2 87.1 L 10.3 86.7 L 21.7 89 L 22.8 89.8 L 24 89.4 L 42.9 91.9 L 45.3 91.4 L 48.4 80.4 L 49.2 72.6 L 50.8 82.8 L 54.1 89.6 L 62.1 88.6 L 92.9 81 L 94.3 82.6 L 94.3 84.5 L 90.2 88 L 89.8 90 L 91.2 91 L 92.5 90.8 L 95.5 86.5 L 95.5 89.8 L 96.8 90.2 L 98.2 89.4 L 98.2 87.6 L 100.3 84.7 L 100.1 82.6 L 97.8 79.6 L 98.2 78.1 L 95.8 70.5 L 95.5 66.8 L 93.9 60.7 L 92.5 58.8 L 91 47.6 L 89.6 45.3 L 88 38.1 L 85.9 33.8 L 84.3 25.6 L 82 19.7 L 75.9 7.8 L 77.1 6.8 L 75.7 0.4 Z","fill":"#fefefe","stroke":"#fefefe","strokeWidth":1},
       {"name":"shorts","m":[0.9988,-0.0497,0.0497,0.9988,50.86,109.76],"size":[98.88,93.81],"type":"image","images":[{"src":"/year/2026/shorts.webp"}]},
       {"name":"image 46","m":[1,0,0,1,107,169],"size":[105.14,123],"type":"image","images":[{"src":"/year/2026/laederjakke.webp"}]},
-      {"name":"Tekst","m":[1,0,0,1,20,410],"size":[280,28],"type":"text","text":"Wow!","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Tekst","m":[1,0,0,1,20,414],"size":[280,24],"type":"text","text":"Wow!","font":"body","weight":500,"fontSize":16,"color":"#000000","lineHeight":24,"align":"center","nowrap":true},
       {"name":"Titel","m":[1,0,0,1,20,438],"size":[280,48],"type":"text","text":"{favorites.total} favoritter!","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":48,"align":"center","nowrap":true},
       {"name":"Tekst","m":[1,0,0,1,20,498],"size":[280,56],"type":"text","text":"Din tommelfinger fortjener en pause 😮‍💨","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center"}
     ]},

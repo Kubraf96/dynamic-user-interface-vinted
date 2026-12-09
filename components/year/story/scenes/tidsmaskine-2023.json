@@ -156,8 +156,8 @@
     ]},
   {"name":"Årstal · 2023","m":[1,0,0,1,62,180],"size":[269,94],"type":"text","text":"{firstListing.year}","font":"display","weight":900,"fontSize":76,"color":"#fefefe","lineHeight":94,"align":"center","nowrap":true},
   {"name":"Del story","m":[1,0,0,1,123,796],"size":[147,30],"type":"share"},
-  {"name":"Placeholder · tekst under strik","m":[1,0,0,1,28,158],"size":[337,24],"type":"text","text":"Her begyndte din Vinted-historie...","font":"body","weight":400,"fontSize":14,"color":"#ffffff","lineHeight":24,"align":"center","nowrap":true},
-  {"name":"Din allerførste annonce var","m":[1,0,0,1,58,608],"size":[277,28],"type":"text","text":"Din allerførste annonce var","font":"body","weight":500,"fontSize":18,"color":"#ffffff","lineHeight":28,"align":"center","nowrap":true,
+  {"name":"Placeholder · tekst under strik","m":[1,0,0,1,28,158],"size":[337,24],"type":"text","text":"Her begyndte din Vinted-historie...","font":"body","weight":400,"fontSize":16,"color":"#ffffff","lineHeight":24,"align":"center","nowrap":true},
+  {"name":"Din allerførste annonce var","m":[1,0,0,1,58,612],"size":[277,24],"type":"text","text":"Din allerførste annonce var","font":"body","weight":500,"fontSize":16,"color":"#ffffff","lineHeight":24,"align":"center","nowrap":true,
     "tracks": [
       {"prop":"opacity","op":"multiply","keys":[[1.029,0,[0,0,0.58,1]],[1.529,1,[0,0,0.58,1]]]}
     ]},

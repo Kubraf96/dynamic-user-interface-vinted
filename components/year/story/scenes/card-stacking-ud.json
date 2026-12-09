@@ -20,7 +20,7 @@
               {"name":"219","m":[1,0,0,1,28,4],"size":[24,24],"type":"text","text":"{hit.likes}","font":"body","weight":400,"fontSize":14,"color":"#000000","lineHeight":24,"align":"left","nowrap":true}
             ]}
         ]},
-      {"name":"Tekst","m":[1,0,0,1,20,400],"size":[280,28],"type":"text","text":"Vi ser hvad du går efter...","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Tekst","m":[1,0,0,1,20,404],"size":[280,24],"type":"text","text":"Vi ser hvad du går efter...","font":"body","weight":500,"fontSize":16,"color":"#000000","lineHeight":24,"align":"center","nowrap":true},
       {"name":"Titel","m":[1,0,0,1,20,428],"size":[280,96],"type":"text","text":"Sort læderjakke og lidt attitude.","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":48,"align":"center"},
       {"name":"Tekst","m":[1,0,0,1,20,536],"size":[280,28],"type":"text","text":"Du er ikke alene 😎","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center","nowrap":true}
     ]},
