@@ -6,10 +6,10 @@
     ]},
   {"name":"året der gik card","m":[1,0,0,1,37,128],"size":[320,600],"type":"box","filter":"drop-shadow(4px 4px 4px #00000040)",
     "children": [
-      {"name":"Teskt tekst tekst","m":[1,0,0,1,20,64.5],"size":[280,28],"type":"text","text":"Dit første køb {firstPurchase.date}","font":"body","weight":500,"fontSize":18,"color":"#fefefe","lineHeight":28,"align":"center","nowrap":true},
-      {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,92.5],"size":[280,39],"type":"text","text":"\"{firstPurchase.item}\"","font":"display","weight":900,"fontSize":32,"color":"#fefefe","letterSpacing":0.64,"lineHeight":39,"align":"center","nowrap":true},
-      {"name":"Gennemgå dit år på Vinted","m":[1,0,0,1,20,143.5],"size":[280,28],"type":"text","text":"{firstPurchase.comment}","font":"body","weight":500,"fontSize":18,"color":"#fefefe","lineHeight":28,"align":"center","nowrap":true},
-      {"name":"Sticker – Denimjakke","m":[1,0,0,1,-2,228.5],"size":[325,273.36],"type":"box",
+      {"name":"Teskt tekst tekst","m":[1,0,0,1,20,62],"size":[280,24],"type":"text","text":"Dit første køb {firstPurchase.date}","font":"body","weight":500,"fontSize":16,"color":"#fefefe","lineHeight":24,"align":"center","nowrap":true},
+      {"name":"Velkommen til Året der gik 2026","m":[1,0,0,1,20,86],"size":[280,48],"type":"text","text":"\"{firstPurchase.item}\"","font":"cooper","weight":900,"fontSize":32,"color":"#fefefe","lineHeight":48,"align":"center","nowrap":true},
+      {"name":"Gennemgå dit år på Vinted","m":[1,0,0,1,20,146],"size":[280,28],"type":"text","text":"{firstPurchase.comment}","font":"body","weight":500,"fontSize":18,"color":"#fefefe","lineHeight":28,"align":"center","nowrap":true},
+      {"name":"Sticker – Denimjakke","m":[1,0,0,1,-2,231],"size":[325,273.36],"type":"box",
         "tracks": [
           {"prop":"scaleX","op":"multiply","keys":[[0,1.5,[0,0,0.58,1]],[1.016,1,[0,0,0.58,1]]]},
           {"prop":"scaleY","op":"multiply","keys":[[0,1.5,[0,0,0.58,1]],[1.016,1,[0,0,0.58,1]]]}
