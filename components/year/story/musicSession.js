@@ -36,7 +36,11 @@ export function getStoryMusic() {
 
 /** Call during the tap that opens the story */
 export function unlockStoryMusic() {
-  if (!mutedStore.get()) getStoryMusic()?.unlock();
+  if (mutedStore.get()) return;
+  const music = getStoryMusic();
+  music?.unlock();
+  music?.setScene("feelGoodIntro", 0);
+  music?.start();
 }
 
 /** Fades the music out when the story closes, and lets it go shortly after (unless the story opens again) */

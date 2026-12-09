@@ -9,7 +9,8 @@
 
 const LOOKAHEAD = 0.12; // seconds of notes scheduled ahead of time
 const VOLUME = 0.34;
-const CROSSFADE = 2.5; // seconds the outgoing section takes to fade away
+const MUSIC_LEVEL = 0.78; // leave a little more room for sound effects
+const CROSSFADE = 0; // cut the outgoing music immediately when a new section starts
 
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -204,8 +205,10 @@ const time = {
  * the sound effects, and the loop skips the two seconds of silence at its end.
  */
 const main = { src: "/audio/background-music.mp3", volume: 0.6, loopEnd: 146.4, fadeIn: 1.5 };
+const feelGoodIntro = { src: "/audio/feel-good.wav", volume: 0.6, fadeIn: 1.5 };
+const feelGoodEnding = { src: "/audio/feel-good.wav", volume: 0.6, fadeIn: 1.5 };
 
-export const SECTIONS = { bossa, package: packageSection, time, main };
+export const SECTIONS = { bossa, package: packageSection, time, main, feelGoodIntro, feelGoodEnding };
 
 // ─── Sound effects ───────────────────────────────────────────────────────────────────────────────────────────────
 // Each takes the time it starts and the options given in soundtrack.js. `pan` runs from -1 (left) to 1 (right).
@@ -326,7 +329,7 @@ const EFFECTS = {
 
 /** A dry signal and sends to the reverb and echo, faded together */
 class Bus {
-  constructor(music, at, fadeIn) {
+  constructor(music, at, fadeIn, level = 1) {
     const { ctx } = music;
     this.dry = ctx.createGain();
     this.reverb = ctx.createGain();
@@ -335,8 +338,11 @@ class Bus {
     this.reverb.connect(music.reverb);
     this.echo.connect(music.echo);
     for (const node of this.nodes()) {
-      node.gain.setValueAtTime(0, at);
-      node.gain.linearRampToValueAtTime(1, at + fadeIn);
+      if (fadeIn <= 0) node.gain.setValueAtTime(level, at);
+      else {
+        node.gain.setValueAtTime(0, at);
+        node.gain.linearRampToValueAtTime(level, at + fadeIn);
+      }
     }
   }
 
@@ -357,7 +363,7 @@ class Bus {
   }
 }
 
-/** One section playing on its own bus, so it can be crossfaded with the next. */
+/** One section playing on its own bus, so it can be cut independently from the next. */
 class Player {
   constructor(music, name, level, at) {
     this.music = music;
@@ -368,7 +374,7 @@ class Player {
     this.step = 0;
     this.nextTime = at;
     this.endAt = null;
-    this.bus = new Bus(music, at, this.section.fadeIn);
+    this.bus = new Bus(music, at, 0, MUSIC_LEVEL);
   }
 
   fadeOut(at) {
@@ -414,7 +420,7 @@ class TrackPlayer {
     this.nextTime = Infinity; // nothing to schedule step by step
     this.endAt = null;
     this.source = null;
-    this.bus = new Bus(music, at, this.section.fadeIn);
+    this.bus = new Bus(music, at, 0, MUSIC_LEVEL);
     music
       .recording(this.section.src)
       .then((buffer) => this.begin(buffer, at))
@@ -595,14 +601,14 @@ export default class StoryMusic {
     gain.linearRampToValueAtTime(to, now + seconds);
   }
 
-  /** Plays a section at a level. Another section takes over with a crossfade on the next beat. */
+  /** Plays a section at a level. Another section takes over immediately. */
   setScene(name, level) {
     const current = this.current;
     if (current?.name === name) {
       current.level = level;
       return;
     }
-    const at = current && !current.endAt ? current.nextBeat() : this.ctx.currentTime + 0.05;
+    const at = this.ctx.currentTime + 0.02;
     current?.fadeOut(at);
     this.current = SECTIONS[name].src ? new TrackPlayer(this, name, at) : new Player(this, name, level, at);
     this.players.push(this.current);
