@@ -7,6 +7,7 @@ import { flow, flowImages } from "./flow";
 import Scene from "./Scene";
 import StoryTop from "./StoryTop";
 import styles from "./Story.module.css";
+import useStoryMusic from "./useStoryMusic";
 
 // Held on to, so the browser keeps the pictures ready to be shown
 let preloaded = [];
@@ -47,7 +48,9 @@ export default function Story() {
   const [{ index, previous, exiting }, setState] = useState({ index: 0, previous: null, exiting: false });
   const [notice, setNotice] = useState("");
   const step = flow[index];
+  const progress = step.overlay?.progress ?? step.scene.progress;
   useStageScale(rootRef);
+  const { muted, toggleMuted } = useStoryMusic(index, step.id, exiting);
 
   const goTo = useCallback((from, to) => {
     // Ignore timers and taps that belong to a scene that has already been left
@@ -141,7 +144,6 @@ export default function Story() {
   }
 
   const sceneProps = { content: yearContent, onShare: share, shareLabel: step.last ? "Del dit år" : "Del denne story" };
-  const progress = step.overlay?.progress ?? step.scene.progress;
   const visible = previous === null ? [index] : [previous, index];
 
   return (
@@ -168,7 +170,7 @@ export default function Story() {
         </div>
         <p className={styles.notice} role="status">{notice}</p>
       </div>
-      {progress && <StoryTop progress={progress} />}
+      {progress && <StoryTop progress={progress} muted={muted} onToggleMuted={toggleMuted} />}
     </main>
   );
 }
