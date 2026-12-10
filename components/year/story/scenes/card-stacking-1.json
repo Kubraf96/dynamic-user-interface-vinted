@@ -36,7 +36,7 @@
       {"name":"Tekst","m":[1,0,0,1,20,36],"size":[280,24],"type":"text","text":"Du har liket","font":"body","weight":500,"fontSize":16,"color":"#000000","lineHeight":24,"align":"center","nowrap":true},
       {"name":"Titel","m":[1,0,0,1,20,60],"size":[280,48],"type":"text","text":"{favorites.topCount} {favorites.topItem}","font":"display","weight":900,"fontSize":32,"color":"#000000","letterSpacing":0.64,"lineHeight":48,"align":"center","nowrap":true},
       {"name":"Tekst","m":[1,0,0,1,20,120],"size":[280,84],"type":"text","text":"Fordi der selvfølgelig skal være en imaginary taske til hvert outfit 😏","font":"body","weight":500,"fontSize":18,"color":"#000000","lineHeight":28,"align":"center"},
-      {"name":"Brun taske","m":[1,0,0,1,11,252],"size":[306,292],"type":"image","images":[{"src":"/year/2026/brun-taske.webp","crop":[1,0.8082,0,0.115]}]}
+      {"name":"Brun taske","m":[1,0,0,1,41.13,267.72],"size":[241.61,268.02],"type":"image","images":[{"src":"/year/2026/brun-taske-sticker.webp"}]}
     ]},
   {"name":"året der gik card","m":[0.9992,0.0393,-0.0393,0.9992,46.9,148],"size":[320,600],"radius":20,"type":"box","fill":"#fff0ea",
     "children": [
