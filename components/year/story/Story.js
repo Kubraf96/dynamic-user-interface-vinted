@@ -18,6 +18,8 @@ const STAGE_HEIGHT = 855;
 const STATUS_BAR = 43;
 // The distance from the top of the Figma frame to the progress bar
 const PROGRESS_TOP = 58;
+// The same media query as the tablet layout in globals.css
+const TABLET = "(min-width: 600px) and (min-height: 600px) and (pointer: coarse)";
 
 /** Scales the Figma frame so it fits the screen. */
 function useStageScale(ref) {
@@ -30,9 +32,12 @@ function useStageScale(ref) {
       const top = spare > 0 ? (spare / 2) * scale : spare * scale;
       ref.current.style.setProperty("--top", `${top}px`);
 
-      // The progress bar always fills the width of the screen, also when the frame is narrower than that
-      const topScale = clientWidth / STAGE_WIDTH;
+      // On phones the progress bar always fills the width of the screen, also when the frame is narrower than that.
+      // On tablets the screen is much wider than the frame, so the bar keeps to the frame instead
+      const tablet = window.matchMedia(TABLET).matches;
+      const topScale = tablet ? scale : clientWidth / STAGE_WIDTH;
       ref.current.style.setProperty("--top-scale", topScale);
+      ref.current.style.setProperty("--top-x", `${tablet ? (clientWidth - STAGE_WIDTH * scale) / 2 : 0}px`);
       ref.current.style.setProperty("--top-y", `${top + PROGRESS_TOP * (scale - topScale)}px`);
     }
 

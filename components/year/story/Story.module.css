@@ -22,6 +22,14 @@
   }
 }
 
+/* On tablets the app is a column in the middle, but the story fills the whole screen */
+@media (min-width: 600px) and (min-height: 600px) and (pointer: coarse) {
+  .story {
+    right: calc(50% - 50vw);
+    left: calc(50% - 50vw);
+  }
+}
+
 /* The Figma frame (393 × 855), scaled to the screen by Story.js */
 .stage {
   position: absolute;
@@ -133,7 +141,7 @@
   width: 393px;
   color: var(--white);
   pointer-events: none;
-  transform: translateY(var(--top-y, 0)) scale(var(--top-scale, 1));
+  transform: translate(var(--top-x, 0), var(--top-y, 0)) scale(var(--top-scale, 1));
   transform-origin: 0 0;
   font-family: var(--font-family-primary);
 }
