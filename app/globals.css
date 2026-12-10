@@ -129,8 +129,8 @@ a {
   color: #d4380d;
 }
 
-/* On larger screens the whole app is shown in a phone-sized frame */
-@media (min-width: 600px) {
+/* On computers the whole app is shown in a phone-sized frame. Phones on their side (low screens) keep it too */
+@media (min-width: 600px) and (pointer: fine), (min-width: 600px) and (max-height: 599px) {
   :root {
     /* iPhone 16 */
     --screen-width: 393px;
@@ -149,5 +149,20 @@ a {
     /* The year story colours the body inline, which is meant for phones only */
     background: #012e38 !important;
     place-items: center;
+  }
+}
+
+/* Tablets such as iPad 11" and 12.9" (touch screens of at least 600 × 600): the app fills the screen as a centred column */
+@media (min-width: 600px) and (min-height: 600px) and (pointer: coarse) {
+  :root {
+    --screen-width: 600px;
+    --screen-height: 100dvh;
+  }
+
+  body {
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
   }
 }
